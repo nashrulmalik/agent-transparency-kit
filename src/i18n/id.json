@@ -1,0 +1,14 @@
+{
+  "app": {
+    "title": "Agent Transparency Kit",
+    "language": "Bahasa",
+    "theme": "Tema",
+    "themeLight": "Terang",
+    "themeDark": "Gelap"
+  },
+  "riskBadge": {
+    "low": "Risiko rendah",
+    "medium": "Risiko sedang",
+    "high": "Risiko tinggi"
+  }
+}

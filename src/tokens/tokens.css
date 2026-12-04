@@ -1,0 +1,159 @@
+/*
+ * Agent Transparency Kit — design tokens
+ *
+ * Plain CSS custom properties, prefixed --atk-.
+ * Light theme on :root, dark theme via [data-theme="dark"] or the OS setting.
+ * Every text/background pair below meets WCAG 2.2 AA (4.5:1 or higher);
+ * --atk-border-strong meets the 3:1 non-text contrast for UI boundaries.
+ * Components never use raw hex values: only these tokens.
+ */
+
+:root {
+  /* ---------- Color: surfaces & text ---------- */
+  --atk-bg: #ffffff;
+  --atk-surface: #ffffff;
+  --atk-surface-subtle: #f4f5f6;
+  --atk-text: #1a1d21;           /* 16.9:1 on bg */
+  --atk-text-muted: #5b625f;     /* 6.3:1 on bg, 5.7:1 on surface-subtle */
+  --atk-border: #e2e5e9;         /* decorative dividers only */
+  --atk-border-strong: #8a9199;  /* 3.2:1, inputs and focusable boundaries */
+
+  /* ---------- Color: accent ---------- */
+  --atk-accent: #1e5fbf;         /* 6.1:1 on bg */
+  --atk-on-accent: #ffffff;      /* 6.1:1 on accent */
+  --atk-focus-ring: #1e5fbf;
+
+  /* ---------- Color: risk levels (RiskBadge, ConfirmAction) ---------- */
+  /* Always pair with a text label and an icon; never color alone. */
+  --atk-risk-low-fg: #166534;    /* 6.5:1 on its bg */
+  --atk-risk-low-bg: #dcfce7;
+  --atk-risk-medium-fg: #92400e; /* 6.4:1 */
+  --atk-risk-medium-bg: #fef3c7;
+  --atk-risk-high-fg: #991b1b;   /* 6.8:1 */
+  --atk-risk-high-bg: #fee2e2;
+
+  /* ---------- Color: step status (ActionTimeline) ---------- */
+  --atk-status-pending: var(--atk-text-muted);
+  --atk-status-running-fg: #1e40af; /* 7.2:1 on its bg */
+  --atk-status-running-bg: #dbeafe;
+  --atk-status-done: var(--atk-risk-low-fg);
+  --atk-status-failed: var(--atk-risk-high-fg);
+  --atk-status-skipped: var(--atk-text-muted);
+
+  /* ---------- Typography ---------- */
+  --atk-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --atk-font-arabic: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --atk-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --atk-text-xs: 0.75rem;   /* 12px — metadata, timestamps */
+  --atk-text-sm: 0.875rem;  /* 14px — secondary text, badges */
+  --atk-text-md: 1rem;      /* 16px — body */
+  --atk-text-lg: 1.125rem;  /* 18px — card titles */
+  --atk-text-xl: 1.375rem;  /* 22px — dialog titles */
+
+  --atk-leading-tight: 1.3;
+  --atk-leading-normal: 1.5;
+  --atk-leading-arabic: 1.7;  /* Arabic script needs more line height */
+
+  --atk-weight-regular: 400;
+  --atk-weight-medium: 500;
+  --atk-weight-bold: 600;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --atk-space-1: 0.25rem;  /* 4 */
+  --atk-space-2: 0.5rem;   /* 8 */
+  --atk-space-3: 0.75rem;  /* 12 */
+  --atk-space-4: 1rem;     /* 16 */
+  --atk-space-5: 1.5rem;   /* 24 */
+  --atk-space-6: 2rem;     /* 32 */
+  --atk-space-7: 3rem;     /* 48 */
+
+  /* ---------- Radius ---------- */
+  --atk-radius-sm: 4px;    /* badges */
+  --atk-radius-md: 8px;    /* buttons, inputs */
+  --atk-radius-lg: 12px;   /* cards, dialogs */
+  --atk-radius-full: 999px;
+
+  /* ---------- Elevation ---------- */
+  --atk-shadow-card: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.1);
+  --atk-shadow-dialog: 0 12px 32px rgb(16 24 40 / 0.18);
+
+  /* ---------- Sizing ---------- */
+  --atk-target-min: 44px;  /* minimum touch target */
+  --atk-focus-width: 3px;
+
+  /* ---------- Motion ---------- */
+  --atk-duration-fast: 120ms;
+  --atk-duration-base: 200ms;
+  --atk-duration-slow: 320ms;
+  --atk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --atk-undo-window: 8s;   /* UndoBar visible time */
+}
+
+/* ---------- Dark theme ---------- */
+:root[data-theme="dark"] {
+  --atk-bg: #0f1216;
+  --atk-surface: #181c21;
+  --atk-surface-subtle: #181c21;
+  --atk-text: #e8eaed;           /* 15.6:1 */
+  --atk-text-muted: #a3aab2;     /* 8.0:1 */
+  --atk-border: #2a3038;
+  --atk-border-strong: #5c646d;  /* 3.1:1 */
+
+  --atk-accent: #7cb0ff;         /* 8.5:1 */
+  --atk-on-accent: #0f1216;
+  --atk-focus-ring: #7cb0ff;
+
+  --atk-risk-low-fg: #86efac;
+  --atk-risk-low-bg: #052e16;
+  --atk-risk-medium-fg: #fcd34d;
+  --atk-risk-medium-bg: #451a03;
+  --atk-risk-high-fg: #fca5a5;
+  --atk-risk-high-bg: #450a0a;
+
+  --atk-status-running-fg: #93c5fd;
+  --atk-status-running-bg: #172554;
+
+  --atk-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --atk-shadow-dialog: 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --atk-bg: #0f1216;
+    --atk-surface: #181c21;
+    --atk-surface-subtle: #181c21;
+    --atk-text: #e8eaed;
+    --atk-text-muted: #a3aab2;
+    --atk-border: #2a3038;
+    --atk-border-strong: #5c646d;
+    --atk-accent: #7cb0ff;
+    --atk-on-accent: #0f1216;
+    --atk-focus-ring: #7cb0ff;
+    --atk-risk-low-fg: #86efac;
+    --atk-risk-low-bg: #052e16;
+    --atk-risk-medium-fg: #fcd34d;
+    --atk-risk-medium-bg: #451a03;
+    --atk-risk-high-fg: #fca5a5;
+    --atk-risk-high-bg: #450a0a;
+    --atk-status-running-fg: #93c5fd;
+    --atk-status-running-bg: #172554;
+    --atk-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+    --atk-shadow-dialog: 0 12px 32px rgb(0 0 0 / 0.5);
+  }
+}
+
+/* ---------- Arabic ---------- */
+:lang(ar) {
+  --atk-font-sans: var(--atk-font-arabic);
+  --atk-leading-normal: var(--atk-leading-arabic);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --atk-duration-fast: 0ms;
+    --atk-duration-base: 0ms;
+    --atk-duration-slow: 0ms;
+  }
+}

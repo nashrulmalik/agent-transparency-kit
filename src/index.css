@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "./tokens/tokens.css";
+
+@theme inline {
+  --color-bg: var(--atk-bg);
+  --color-surface: var(--atk-surface);
+  --color-surface-subtle: var(--atk-surface-subtle);
+  --color-text: var(--atk-text);
+  --color-muted: var(--atk-text-muted);
+  --color-border: var(--atk-border);
+  --color-border-strong: var(--atk-border-strong);
+  --color-accent: var(--atk-accent);
+  --color-on-accent: var(--atk-on-accent);
+  --color-risk-low: var(--atk-risk-low-fg);
+  --color-risk-low-bg: var(--atk-risk-low-bg);
+  --color-risk-medium: var(--atk-risk-medium-fg);
+  --color-risk-medium-bg: var(--atk-risk-medium-bg);
+  --color-risk-high: var(--atk-risk-high-fg);
+  --color-risk-high-bg: var(--atk-risk-high-bg);
+  --radius-sm: var(--atk-radius-sm);
+  --radius-md: var(--atk-radius-md);
+  --radius-lg: var(--atk-radius-lg);
+
+  /* Type scale, fonts and leading also come from tokens, so text-sm etc. never fall back to Tailwind's defaults. */
+  --font-sans: var(--atk-font-sans);
+  --font-mono: var(--atk-font-mono);
+  --text-xs: var(--atk-text-xs);
+  --text-sm: var(--atk-text-sm);
+  --text-base: var(--atk-text-md);
+  --text-lg: var(--atk-text-lg);
+  --text-xl: var(--atk-text-xl);
+  --leading-tight: var(--atk-leading-tight);
+  --leading-normal: var(--atk-leading-normal);
+  --font-weight-normal: var(--atk-weight-regular);
+  --font-weight-medium: var(--atk-weight-medium);
+  --font-weight-semibold: var(--atk-weight-bold);
+}
+
+@layer base {
+  html {
+    background: var(--atk-bg);
+    color: var(--atk-text);
+    font-family: var(--atk-font-sans);
+    line-height: var(--atk-leading-normal);
+  }
+
+  :focus-visible {
+    outline: var(--atk-focus-width) solid var(--atk-focus-ring);
+    outline-offset: 2px;
+  }
+}
