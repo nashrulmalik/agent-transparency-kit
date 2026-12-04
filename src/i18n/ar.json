@@ -1,0 +1,16 @@
+{
+  "app": {
+    "title": "Agent Transparency Kit",
+    "language": "اللغة",
+    "theme": "المظهر",
+    "themeLight": "فاتح",
+    "themeDark": "داكن",
+    "_review": "theme: «المظهر» vs «السمة» — which reads more natural in a settings control?"
+  },
+  "riskBadge": {
+    "low": "خطورة منخفضة",
+    "medium": "خطورة متوسطة",
+    "high": "خطورة عالية",
+    "_review": "Chose «خطورة» (severity/danger) over «مخاطر» (risks). Check it reads as 'how risky this step is', not 'dangerous'."
+  }
+}
