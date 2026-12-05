@@ -10,5 +10,17 @@
     "low": "Risiko rendah",
     "medium": "Risiko sedang",
     "high": "Risiko tinggi"
+  },
+  "confirmAction": {
+    "eyebrow": "Agen meminta persetujuan Anda dulu",
+    "whatHappens": "Yang akan terjadi",
+    "target": "Tujuan",
+    "amount": "Jumlah",
+    "undo": "Bisa dibatalkan?",
+    "reversibleYes": "Ya, bisa dibatalkan",
+    "reversibleNo": "Tidak, tidak bisa dibatalkan",
+    "irreversibleWarning": "Setelah Anda melanjutkan, agen tidak bisa membatalkannya. Periksa detailnya dulu.",
+    "cancel": "Batal",
+    "confirm": "Lanjutkan"
   }
 }

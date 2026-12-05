@@ -31,6 +31,7 @@
   --atk-risk-medium-bg: #fef3c7;
   --atk-risk-high-fg: #991b1b;   /* 6.8:1 */
   --atk-risk-high-bg: #fee2e2;
+  --atk-on-risk-high: #ffffff;   /* 8.4:1 on risk-high-fg, for the high-risk confirm button */
 
   /* ---------- Color: step status (ActionTimeline) ---------- */
   --atk-status-pending: var(--atk-text-muted);
@@ -77,6 +78,7 @@
   /* ---------- Elevation ---------- */
   --atk-shadow-card: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.1);
   --atk-shadow-dialog: 0 12px 32px rgb(16 24 40 / 0.18);
+  --atk-scrim: rgb(16 24 40 / 0.5); /* dialog backdrop */
 
   /* ---------- Sizing ---------- */
   --atk-target-min: 44px;  /* minimum touch target */
@@ -110,12 +112,14 @@
   --atk-risk-medium-bg: #451a03;
   --atk-risk-high-fg: #fca5a5;
   --atk-risk-high-bg: #450a0a;
+  --atk-on-risk-high: #0f1216;   /* 9.9:1 on risk-high-fg */
 
   --atk-status-running-fg: #93c5fd;
   --atk-status-running-bg: #172554;
 
   --atk-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
   --atk-shadow-dialog: 0 12px 32px rgb(0 0 0 / 0.5);
+  --atk-scrim: rgb(0 0 0 / 0.6);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -136,10 +140,12 @@
     --atk-risk-medium-bg: #451a03;
     --atk-risk-high-fg: #fca5a5;
     --atk-risk-high-bg: #450a0a;
+    --atk-on-risk-high: #0f1216;
     --atk-status-running-fg: #93c5fd;
     --atk-status-running-bg: #172554;
     --atk-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
     --atk-shadow-dialog: 0 12px 32px rgb(0 0 0 / 0.5);
+    --atk-scrim: rgb(0 0 0 / 0.6);
   }
 }
 

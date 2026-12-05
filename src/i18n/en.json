@@ -10,5 +10,17 @@
     "low": "Low risk",
     "medium": "Medium risk",
     "high": "High risk"
+  },
+  "confirmAction": {
+    "eyebrow": "The agent is asking before it acts",
+    "whatHappens": "What will happen",
+    "target": "Where",
+    "amount": "Amount",
+    "undo": "Can it be undone?",
+    "reversibleYes": "Yes, it can be undone",
+    "reversibleNo": "No, it can't be undone",
+    "irreversibleWarning": "Once you continue, the agent can't reverse this. Check the details first.",
+    "cancel": "Cancel",
+    "confirm": "Continue"
   }
 }
