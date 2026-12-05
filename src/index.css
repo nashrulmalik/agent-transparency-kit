@@ -17,6 +17,8 @@
   --color-risk-medium-bg: var(--atk-risk-medium-bg);
   --color-risk-high: var(--atk-risk-high-fg);
   --color-risk-high-bg: var(--atk-risk-high-bg);
+  --color-on-risk-high: var(--atk-on-risk-high);
+  --color-scrim: var(--atk-scrim);
   --radius-sm: var(--atk-radius-sm);
   --radius-md: var(--atk-radius-md);
   --radius-lg: var(--atk-radius-lg);

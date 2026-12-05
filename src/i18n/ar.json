@@ -12,5 +12,18 @@
     "medium": "خطورة متوسطة",
     "high": "خطورة عالية",
     "_review": "Chose «خطورة» (severity/danger) over «مخاطر» (risks). Check it reads as 'how risky this step is', not 'dangerous'."
+  },
+  "confirmAction": {
+    "eyebrow": "يطلب الوكيل موافقتك قبل التنفيذ",
+    "whatHappens": "ما الذي سيحدث",
+    "target": "الوجهة",
+    "amount": "المبلغ",
+    "undo": "هل يمكن التراجع عنه؟",
+    "reversibleYes": "نعم، يمكن التراجع عنه",
+    "reversibleNo": "لا، لا يمكن التراجع عنه",
+    "irreversibleWarning": "بعد المتابعة، لن يتمكن الوكيل من التراجع عن هذا. راجِع التفاصيل أولًا.",
+    "cancel": "إلغاء",
+    "confirm": "متابعة",
+    "_review": "eyebrow: «الوكيل» for 'agent' — is «المساعد» clearer for non-technical readers? target: «الوجهة» (destination) for 'Where' — fits bills/transfers, check it also fits non-payment actions (e.g. a calendar)."
   }
 }
