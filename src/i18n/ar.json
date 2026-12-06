@@ -5,18 +5,18 @@
     "theme": "المظهر",
     "themeLight": "فاتح",
     "themeDark": "داكن",
-    "_review": "theme: «المظهر» vs «السمة» — which reads more natural in a settings control?"
+    "_review": "«المظهر» kept (matches iOS/macOS Arabic 'Appearance'). Reviewed by Claude (not a native speaker); still needs a native Arabic check."
   },
   "riskBadge": {
     "low": "خطورة منخفضة",
     "medium": "خطورة متوسطة",
     "high": "خطورة عالية",
-    "_review": "Chose «خطورة» (severity/danger) over «مخاطر» (risks). Check it reads as 'how risky this step is', not 'dangerous'."
+    "_review": "«خطورة» kept; reads as risk level. Reviewed by Claude (not a native speaker); still needs a native Arabic check."
   },
   "confirmAction": {
     "eyebrow": "يطلب الوكيل موافقتك قبل التنفيذ",
     "whatHappens": "ما الذي سيحدث",
-    "target": "الوجهة",
+    "target": "الجهة",
     "amount": "المبلغ",
     "undo": "هل يمكن التراجع عنه؟",
     "reversibleYes": "نعم، يمكن التراجع عنه",
@@ -24,28 +24,28 @@
     "irreversibleWarning": "بعد المتابعة، لن يتمكن الوكيل من التراجع عن هذا. راجِع التفاصيل أولًا.",
     "cancel": "إلغاء",
     "confirm": "متابعة",
-    "_review": "eyebrow: «الوكيل» for 'agent' — is «المساعد» clearer for non-technical readers? target: «الوجهة» (destination) for 'Where' — fits bills/transfers, check it also fits non-payment actions (e.g. a calendar)."
+    "_review": "«الوكيل» kept for consistency with the kit's concept of an agent. target changed «الوجهة» → «الجهة» (the party/service), which fits payees, apps and calendars. Reviewed by Claude (not a native speaker); still needs a native Arabic check."
   },
   "stepStatus": {
     "pending": "لم تبدأ",
     "running": "قيد التنفيذ",
-    "done": "تمت",
+    "done": "مكتملة",
     "failed": "فشلت",
     "skipped": "تم تخطيها",
-    "_review": "Status words agree with «خطوة» (feminine), since each label sits on a step. They are also read inside screen-reader announcements («الخطوة ٢ من ٤، …: تمت»)."
+    "_review": "done changed «تمت» → «مكتملة» (adjective reads better as a status label). Others kept. Reviewed by Claude (not a native speaker); still needs a native Arabic check."
   },
   "agentPlan": {
     "eyebrow": "خطة الوكيل",
     "summarySteps": "الخطوات",
-    "summaryHighRisk": "خطورة عالية",
-    "summaryIrreversible": "لا يمكن التراجع عنها",
+    "summaryHighRisk": "خطوات عالية الخطورة",
+    "summaryIrreversible": "خطوات لا يمكن التراجع عنها",
     "reversible": "يمكن التراجع عنها",
     "irreversible": "لا يمكن التراجع عنها",
     "edit": "تعديل",
-    "approve": "اعتماد الخطة",
+    "approve": "الموافقة على الخطة",
     "reject": "إلغاء",
     "empty": "لم يضع الوكيل خطة بعد.",
-    "_review": "approve: «اعتماد الخطة» vs «الموافقة على الخطة» — which reads more natural on a button? «يمكن التراجع عنها» agrees with «خطوة» (feminine). summaryHighRisk «خطورة عالية» is a count label ('High risk: 1'); check it reads as a count of steps."
+    "_review": "approve changed to «الموافقة على الخطة» (plainer for general users). Summary labels now name the steps («خطوات …») so they read as counts. Reviewed by Claude (not a native speaker); still needs a native Arabic check."
   },
   "actionTimeline": {
     "eyebrow": "تقدّم الوكيل",
@@ -56,13 +56,13 @@
     "retry": "إعادة المحاولة",
     "stop": "إيقاف الوكيل",
     "empty": "لم يبدأ الوكيل بعد.",
-    "_review": "eyebrow: «تقدّم الوكيل» (the agent's progress) instead of a literal 'What the agent is doing' — natural enough as a small label above the goal? progress: «الخطوات المنجزة: ٢ من ٤» uses label + count to avoid plural forms. stop: «إيقاف الوكيل» vs «أوقِف الوكيل» (imperative) on a button."
+    "_review": "Kept: «تقدّم الوكيل», «إيقاف الوكيل» (verbal noun is the usual Arabic button style). Reviewed by Claude (not a native speaker); still needs a native Arabic check."
   },
   "actionReceipt": {
-    "eyebrow": "إيصال من الوكيل",
+    "eyebrow": "ملخص ما أنجزه الوكيل",
     "outcome": {
       "completed": "اكتملت المهمة",
-      "partial": "انتهت مع مشكلات",
+      "partial": "انتهت مع وجود مشكلات",
       "stopped": "توقفت قبل الاكتمال",
       "undone": "تم التراجع عنها"
     },
@@ -79,6 +79,6 @@
     "irreversible": "لا يمكن التراجع عن هذا.",
     "undoneNote": "تم التراجع عن هذه المهمة.",
     "empty": "لم ينفّذ الوكيل أي خطوة.",
-    "_review": "outcome labels agree with «المهمة» (feminine), stepReversible/stepIrreversible agree with «خطوة» like agentPlan. eyebrow: «إيصال» reads as a payment receipt — does it still fit non-payment tasks, or is «ملخص ما أنجزه الوكيل» better? undo: «تراجع» as a button label vs «تراجَع عن المهمة»."
+    "_review": "eyebrow changed «إيصال» → «ملخص ما أنجزه الوكيل» (fits non-payment tasks). «تراجع» kept for Undo (standard Arabic UI label). Reviewed by Claude (not a native speaker); still needs a native Arabic check."
   }
 }
