@@ -1,0 +1,47 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# Agent Transparency Kit
+
+UI components that help people understand, check and correct what an AI agent is doing, with first-class support for **English, Bahasa Indonesia and Arabic (right-to-left)**.
+
+Most agent interfaces are designed in English first. This kit explores what an agent's plan, actions, risks and mistakes should look like for people who use interfaces in a second language or in a right-to-left script, as many users in the Global South do.
+
+> **Status: work in progress.** This is a design and engineering exploration, not a user-tested product. No user studies have been run yet; the design decisions are hypotheses grounded in published guidelines, not findings.
+
+## Components
+
+- **[AgentPlan](?path=/story/components-agentplan--default)**: the steps the agent intends to take, before it starts; the person can approve, edit or remove steps. *Guidelines G1, G9.*
+- **[ActionTimeline](?path=/story/components-actiontimeline--default)**: live progress per step (pending, running, done, failed, skipped), announced to screen readers. *G1, G11.*
+- **[ConfirmAction](?path=/story/components-confirmaction--default)**: a gate before risky or irreversible actions: what will happen, where, and whether it can be undone. *G10, G16.*
+- **[RiskBadge](?path=/story/components-riskbadge--default)**: low, medium or high risk, shown with text and an icon, never color alone. *G16.*
+- **[ActionReceipt](?path=/story/components-actionreceipt--default)**: after the task, what was done, what changed, and how to undo it. *G9, G11, G16.*
+
+Planned next: `UndoBar` (a time-limited undo for the last reversible action), `AssumptionNote` (assumptions the agent made, so people can correct them) and `HandoffPrompt` (the agent stops and asks the person to decide, sign in or confirm).
+
+Guideline numbers refer to Amershi et al., "Guidelines for Human-AI Interaction" (CHI 2019).
+
+## How to explore
+
+- Use the **Locale** menu in the toolbar to switch between English, Bahasa Indonesia and Arabic. Arabic switches the whole layout to right-to-left.
+- Use the **Theme** menu to switch between light and dark.
+- The **Accessibility** panel runs axe-core on each story. Every story is also checked in all three locales by an automated test (`pnpm test:a11y`).
+
+All data in the stories is dummy data: fake names, account numbers such as `0000-0000` and round amounts.
+
+## Principles
+
+1. **Show the plan before the action.** People can only trust what they can see coming.
+2. **Risk in words, not only color.** Every risk level has a text label and an icon.
+3. **Undo is a feature, not an apology.** Every reversible action offers undo; irreversible ones say so.
+4. **Language is not a translation layer.** Layouts use logical CSS properties, so RTL works by design; copy is written per language, not machine-translated.
+5. **Accessible by default.** Keyboard operable, live regions for progress, reduced motion respected, WCAG 2.2 AA contrast.
+
+## Design rationale
+
+Why each component looks and behaves the way it does, its limitations and the planned evaluation are written up in [DESIGN_RATIONALE.md](https://github.com/nashrulmalik/agent-transparency-kit/blob/main/DESIGN_RATIONALE.md). The source code is on [GitHub](https://github.com/nashrulmalik/agent-transparency-kit).
+
+## Author
+
+Muhammad Nashrul Malik, product designer · [nashrulmalik.com](https://nashrulmalik.com)

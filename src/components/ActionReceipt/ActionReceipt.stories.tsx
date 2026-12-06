@@ -204,6 +204,7 @@ const labels = (globals: Record<string, unknown>) => {
 };
 
 const meta = preview.meta({
+  title: "Components/ActionReceipt",
   component: Demo,
   args: { scenario: "undoable", long: false, onUndo: fn() },
   argTypes: {
