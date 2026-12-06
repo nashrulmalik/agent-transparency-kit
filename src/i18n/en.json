@@ -23,23 +23,33 @@
     "cancel": "Cancel",
     "confirm": "Continue"
   },
+  "stepStatus": {
+    "pending": "Not started",
+    "running": "In progress",
+    "done": "Done",
+    "failed": "Failed",
+    "skipped": "Skipped"
+  },
   "agentPlan": {
     "eyebrow": "The agent's plan",
     "summarySteps": "Steps",
     "summaryHighRisk": "High risk",
     "summaryIrreversible": "Can't be undone",
-    "status": {
-      "pending": "Not started",
-      "running": "In progress",
-      "done": "Done",
-      "failed": "Failed",
-      "skipped": "Skipped"
-    },
     "reversible": "Can be undone",
     "irreversible": "Can't be undone",
     "edit": "Edit",
     "approve": "Approve plan",
     "reject": "Cancel",
     "empty": "The agent hasn't made a plan yet."
+  },
+  "actionTimeline": {
+    "eyebrow": "What the agent is doing",
+    "progress": "Steps done: {done} of {total}",
+    "announce": "Step {n} of {total}, {title}: {status}",
+    "allDone": "The agent has finished all steps.",
+    "failedNote": "The agent couldn't finish this step.",
+    "retry": "Try again",
+    "stop": "Stop the agent",
+    "empty": "The agent hasn't started yet."
   }
 }

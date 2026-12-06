@@ -41,3 +41,15 @@ Design decisions and the reasons behind them. Conventions live in `AGENTS.md`.
 - **Ordered list with `role="list"` and an `aria-hidden` visible number.** The list gives screen readers the position; `role="list"` keeps it a list in Safari, which drops list semantics with `list-style: none`. The running step gets `aria-current="step"`.
 - **Status tokens mapped to Tailwind** (`--color-status-running`, `--color-status-running-bg`, `--color-status-done`) in `src/index.css`. The `--atk-status-*` tokens already existed with checked contrast; failed reuses the high-risk pair, pending and skipped use muted text.
 - **Arabic wording:** status labels agree with «خطوة» (feminine), «اعتماد الخطة» for "Approve plan". Marked for review.
+
+## ActionTimeline
+
+- **Two hidden live regions, always mounted.** `role="status"` (polite) for steps that start, finish or are skipped; `role="alert"` for failures, which interrupt. A region that is inserted at the moment it gets text is often not read, so both are rendered from the start and only their text changes.
+- **One sentence per changed step, with its position** ("Step 3 of 4, …: Done"), built from the previous and new statuses. Several changes in one update (one step done, the next running) are read together rather than as separate, competing announcements. Steps that newly appear in the list are not announced, and neither is the first render: what is already on screen is not news.
+- **Announcements are derived while rendering**, by keeping the last-heard statuses in state and comparing ("adjust state when a prop changes"), not in an effect. No extra render pass, and no flash of stale text.
+- **Stop is shown only while a step is running; Retry only on failed steps.** Stopping a running agent was left out of `AgentPlan` on purpose and lives here. The component reports the intent (`onStop`, `onRetry`); the parent decides what happens to the remaining steps (the stories mark them skipped).
+- **Stop is an outlined button, not a danger fill.** Stopping is the safe action; it should be easy to find, but it does not commit the agent to anything.
+- **Progress as label + count plus a decorative bar.** Same reason as `AgentPlan`'s summary: no plural forms needed in Arabic or Indonesian. The bar is `aria-hidden` because the sentence already says the same thing.
+- **No spinner.** A looping animation can't be tied to the `--atk-duration-*` tokens without stopping it completely under reduced motion; the clock icon and "In progress" label carry the running state instead.
+- **Shared status visuals.** The status icons moved to `src/components/shared/stepStatus.tsx` and the status labels to a top-level `stepStatus.*` catalog key, used by both `AgentPlan` and `ActionTimeline`, so a step reads the same in the plan and in the timeline.
+- **Arabic wording:** «تقدّم الوكيل» (the agent's progress) as the eyebrow rather than a literal "What the agent is doing"; «إيقاف الوكيل» for Stop. Marked for review.

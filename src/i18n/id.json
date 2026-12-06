@@ -23,23 +23,33 @@
     "cancel": "Batal",
     "confirm": "Lanjutkan"
   },
+  "stepStatus": {
+    "pending": "Belum dimulai",
+    "running": "Sedang berjalan",
+    "done": "Selesai",
+    "failed": "Gagal",
+    "skipped": "Dilewati"
+  },
   "agentPlan": {
     "eyebrow": "Rencana agen",
     "summarySteps": "Langkah",
     "summaryHighRisk": "Risiko tinggi",
     "summaryIrreversible": "Tidak bisa dibatalkan",
-    "status": {
-      "pending": "Belum dimulai",
-      "running": "Sedang berjalan",
-      "done": "Selesai",
-      "failed": "Gagal",
-      "skipped": "Dilewati"
-    },
     "reversible": "Bisa dibatalkan",
     "irreversible": "Tidak bisa dibatalkan",
     "edit": "Ubah",
     "approve": "Setujui rencana",
     "reject": "Batal",
     "empty": "Agen belum membuat rencana."
+  },
+  "actionTimeline": {
+    "eyebrow": "Yang sedang dikerjakan agen",
+    "progress": "Langkah selesai: {done} dari {total}",
+    "announce": "Langkah {n} dari {total}, {title}: {status}",
+    "allDone": "Agen sudah menyelesaikan semua langkah.",
+    "failedNote": "Agen tidak bisa menyelesaikan langkah ini.",
+    "retry": "Coba lagi",
+    "stop": "Hentikan agen",
+    "empty": "Agen belum mulai."
   }
 }

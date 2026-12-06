@@ -26,24 +26,36 @@
     "confirm": "متابعة",
     "_review": "eyebrow: «الوكيل» for 'agent' — is «المساعد» clearer for non-technical readers? target: «الوجهة» (destination) for 'Where' — fits bills/transfers, check it also fits non-payment actions (e.g. a calendar)."
   },
+  "stepStatus": {
+    "pending": "لم تبدأ",
+    "running": "قيد التنفيذ",
+    "done": "تمت",
+    "failed": "فشلت",
+    "skipped": "تم تخطيها",
+    "_review": "Status words agree with «خطوة» (feminine), since each label sits on a step. They are also read inside screen-reader announcements («الخطوة ٢ من ٤، …: تمت»)."
+  },
   "agentPlan": {
     "eyebrow": "خطة الوكيل",
     "summarySteps": "الخطوات",
     "summaryHighRisk": "خطورة عالية",
     "summaryIrreversible": "لا يمكن التراجع عنها",
-    "status": {
-      "pending": "لم تبدأ",
-      "running": "قيد التنفيذ",
-      "done": "تمت",
-      "failed": "فشلت",
-      "skipped": "تم تخطيها"
-    },
     "reversible": "يمكن التراجع عنها",
     "irreversible": "لا يمكن التراجع عنها",
     "edit": "تعديل",
     "approve": "اعتماد الخطة",
     "reject": "إلغاء",
     "empty": "لم يضع الوكيل خطة بعد.",
-    "_review": "Status words and «يمكن التراجع عنها» agree with «خطوة» (feminine), since each label sits on a step. approve: «اعتماد الخطة» vs «الموافقة على الخطة» — which reads more natural on a button? summaryHighRisk «خطورة عالية» is a count label ('High risk: 1'); check it reads as a count of steps."
+    "_review": "approve: «اعتماد الخطة» vs «الموافقة على الخطة» — which reads more natural on a button? «يمكن التراجع عنها» agrees with «خطوة» (feminine). summaryHighRisk «خطورة عالية» is a count label ('High risk: 1'); check it reads as a count of steps."
+  },
+  "actionTimeline": {
+    "eyebrow": "تقدّم الوكيل",
+    "progress": "الخطوات المنجزة: {done} من {total}",
+    "announce": "الخطوة {n} من {total}، {title}: {status}",
+    "allDone": "أنهى الوكيل جميع الخطوات.",
+    "failedNote": "لم يتمكن الوكيل من إكمال هذه الخطوة.",
+    "retry": "إعادة المحاولة",
+    "stop": "إيقاف الوكيل",
+    "empty": "لم يبدأ الوكيل بعد.",
+    "_review": "eyebrow: «تقدّم الوكيل» (the agent's progress) instead of a literal 'What the agent is doing' — natural enough as a small label above the goal? progress: «الخطوات المنجزة: ٢ من ٤» uses label + count to avoid plural forms. stop: «إيقاف الوكيل» vs «أوقِف الوكيل» (imperative) on a button."
   }
 }
