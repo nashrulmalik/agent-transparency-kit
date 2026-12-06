@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { fn } from "storybook/test";
 import preview from "../../../.storybook/preview";
+import { ltr } from "../../i18n/bidi";
 import { useLocale, type Locale } from "../../i18n/useLocale";
 import type { RiskLevel } from "../../types";
 import { ConfirmAction, type ConfirmActionProps } from "./ConfirmAction";
@@ -64,7 +65,7 @@ const demo: Record<
       title: "دفع فواتير الكهرباء والمياه والإنترنت لمكتب جاكرتا والفرعين الآخرين",
       description:
         "سيدفع الوكيل ثلاث فواتير متتالية من حساب عملك الرئيسي، ثم يحفظ الإيصالات في مجلد المالية المشترك ويرسل ملخصًا بالبريد الإلكتروني إلى مدير المكتب.",
-      target: "Example Power Co. · Example Water Utility · Example Internet Provider · 0000-0000, 1111-1111, 2222-2222",
+      target: `${ltr("Example Power Co.")} · ${ltr("Example Water Utility")} · ${ltr("Example Internet Provider")} · 0000-0000، 1111-1111، 2222-2222`,
     },
   },
 };

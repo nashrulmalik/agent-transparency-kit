@@ -37,7 +37,7 @@ export function AgentPlan({
   onEditStep,
   headingLevel = 2,
 }: AgentPlanProps) {
-  const { locale, t } = useLocale();
+  const { locale, dir, t } = useLocale();
   const headingId = useId();
   const Heading = `h${headingLevel}` as const;
   const StepHeading = `h${headingLevel + 1}` as "h3" | "h4" | "h5";
@@ -62,7 +62,7 @@ export function AgentPlan({
       <header className="flex flex-col items-start gap-1">
         <p className="text-sm text-muted">{t("agentPlan.eyebrow")}</p>
         <Heading id={headingId} className="text-xl font-semibold leading-tight">
-          <bdi>{goal}</bdi>
+          <bdi dir={dir}>{goal}</bdi>
         </Heading>
       </header>
 
@@ -116,7 +116,7 @@ export function AgentPlan({
                           step.status === "skipped" ? "text-muted line-through" : "",
                         ].join(" ")}
                       >
-                        <bdi>{step.title}</bdi>
+                        <bdi dir={dir}>{step.title}</bdi>
                       </StepHeading>
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-sm font-medium leading-tight ${statusTone[step.status]}`}
@@ -128,7 +128,7 @@ export function AgentPlan({
 
                     {step.detail && (
                       <p className="break-words text-sm text-muted">
-                        <bdi>{step.detail}</bdi>
+                        <bdi dir={dir}>{step.detail}</bdi>
                       </p>
                     )}
 
@@ -159,7 +159,7 @@ export function AgentPlan({
                           {t("agentPlan.edit")}
                           <span className="sr-only">
                             {" "}
-                            <bdi>{step.title}</bdi>
+                            <bdi dir={dir}>{step.title}</bdi>
                           </span>
                         </button>
                       )}

@@ -112,7 +112,7 @@ export function ActionReceipt({
   undone = false,
   headingLevel = 2,
 }: ActionReceiptProps) {
-  const { locale, t } = useLocale();
+  const { locale, dir, t } = useLocale();
   const headingId = useId();
   const Heading = `h${headingLevel}` as const;
   const SubHeading = `h${headingLevel + 1}` as "h3" | "h4" | "h5";
@@ -157,7 +157,7 @@ export function ActionReceipt({
       <header className="flex flex-col items-start gap-2">
         <p className="text-sm text-muted">{t("actionReceipt.eyebrow")}</p>
         <Heading id={headingId} className="text-xl font-semibold leading-tight">
-          <bdi>{goal}</bdi>
+          <bdi dir={dir}>{goal}</bdi>
         </Heading>
         <p
           className={`inline-flex items-center gap-1.5 rounded-sm px-2 py-1 text-sm font-medium transition-[background-color,color] duration-(--atk-duration-base) ease-(--atk-ease) ${outcomeTone}`}
@@ -184,10 +184,10 @@ export function ActionReceipt({
         {changes.map((change, i) => (
           <div key={i} className="flex flex-col gap-0.5">
             <dt className="text-sm text-muted">
-              <bdi>{change.label}</bdi>
+              <bdi dir={dir}>{change.label}</bdi>
             </dt>
             <dd className="break-words">
-              <bdi>{change.value}</bdi>
+              <bdi dir={dir}>{change.value}</bdi>
             </dd>
           </div>
         ))}
@@ -228,7 +228,7 @@ export function ActionReceipt({
                       step.status === "skipped" ? "text-muted line-through" : "",
                     ].join(" ")}
                   >
-                    <bdi>{step.title}</bdi>
+                    <bdi dir={dir}>{step.title}</bdi>
                   </p>
                   <p className="flex flex-wrap gap-x-3 gap-y-0.5 text-sm">
                     <span className={`font-medium ${labelTone[step.status]}`}>{t(`stepStatus.${step.status}`)}</span>
@@ -241,7 +241,7 @@ export function ActionReceipt({
                   </p>
                   {step.detail && (
                     <p className="break-words text-sm text-muted">
-                      <bdi>{step.detail}</bdi>
+                      <bdi dir={dir}>{step.detail}</bdi>
                     </p>
                   )}
                 </div>
@@ -261,7 +261,7 @@ export function ActionReceipt({
                   href={link.href}
                   className="inline-flex min-h-(--atk-target-min) items-center break-words rounded-sm font-medium text-accent underline underline-offset-2 hover:no-underline"
                 >
-                  <bdi>{link.label}</bdi>
+                  <bdi dir={dir}>{link.label}</bdi>
                 </a>
               </li>
             ))}
@@ -292,7 +292,7 @@ export function ActionReceipt({
             </p>
             {undoHint && (
               <p className="break-words text-muted">
-                <bdi>{undoHint}</bdi>
+                <bdi dir={dir}>{undoHint}</bdi>
               </p>
             )}
           </div>
@@ -301,7 +301,7 @@ export function ActionReceipt({
             {t("actionReceipt.undo")}
             <span className="sr-only">
               {" "}
-              <bdi>{goal}</bdi>
+              <bdi dir={dir}>{goal}</bdi>
             </span>
           </button>
         </div>
@@ -312,7 +312,7 @@ export function ActionReceipt({
             <p className="font-medium">{t("actionReceipt.irreversible")}</p>
             {undoHint && (
               <p className="break-words text-muted">
-                <bdi>{undoHint}</bdi>
+                <bdi dir={dir}>{undoHint}</bdi>
               </p>
             )}
           </div>

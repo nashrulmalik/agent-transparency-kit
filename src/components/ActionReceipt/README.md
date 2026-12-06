@@ -48,7 +48,7 @@ The outcome is derived from `steps` and `undone`: any `failed` step → "Finishe
 - **Undo is always answered.** Either an Undo button (with the deadline and how it works) or a lock note saying it can't be undone, plus `undoHint` for what to do instead. The component never decides whether undo is possible; the parent does, by passing `onUndo` or not.
 - **Undo is an outlined button**, like Stop in `ActionTimeline`: it is a correction, not a commitment. Its accessible name includes the goal, so it stays unique on a page with several receipts. The parent may put `ConfirmAction` in front of it.
 - **Announcement.** A hidden `role="status"` region, always mounted, reads "This task was undone." only when `undone` changes to `true`. Opening the receipt announces nothing.
-- **Mixed direction.** Goal, step text, amounts, dates, references and change values sit in `<bdi>`; the undo deadline sits in its own `<time><bdi>` inside the sentence. The undo arrow flips in RTL; the other icons are not directional.
+- **Mixed direction.** Goal, step text, amounts, dates, references and change values sit in `<bdi>` (text in the locale's direction, amounts, dates and references in their own); wrap English names inside Arabic strings with `ltr()` from `src/i18n/bidi.ts`. The undo deadline sits in its own `<time><bdi>` inside the sentence. The undo arrow flips in RTL; the other icons are not directional.
 - Motion: only the outcome badge's colour transitions, with `--atk-duration-*` tokens.
 
 ## Human-AI guidelines (Amershi et al., CHI 2019)

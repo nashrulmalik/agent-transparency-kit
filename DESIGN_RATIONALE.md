@@ -16,6 +16,8 @@ Each component answers one question a person has while an AI agent acts for them
 - **No i18n library.** `useLocale` is a small context plus a lookup over the JSON catalogs. The kit needs three locales and simple `{name}` interpolation; `Intl` covers numbers and dates.
 - **Catalog keys are type-checked.** `id.json` and `ar.json` are typed as the shape of `en.json`, so a missing key fails `pnpm build`, and `t()` only accepts keys that exist.
 - **`_review` notes** sit next to the Arabic strings they refer to and are ignored by `t()`.
+- **Localized text takes the locale's direction; numbers and codes detect their own.** Text props (goal, step titles and details, description, target, undo hint, change values, link and button labels) are documented as already localized, so their `<bdi>` gets `dir` from `useLocale`. With plain `<bdi>` the browser guesses the direction from the first strong letter, so an Arabic line starting with a brand name ("Example Power Co. · رقم العميل 0000-0000") was laid out left to right. Formatted amounts, dates and references keep auto direction.
+- **Latin runs inside RTL strings are isolated in the data.** A period or separator next to an English name takes the surrounding direction, so "Example Power Co." showed as ".Example Power Co" in Arabic. A component can't know where a name ends inside a string, so the caller wraps it in Unicode isolates (LRI … PDI, the plain-text `<bdi>`); `ltr()` in `src/i18n/bidi.ts` does this, and the Arabic demo data uses it.
 
 ## RiskBadge
 

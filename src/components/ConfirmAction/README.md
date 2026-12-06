@@ -43,7 +43,7 @@ Fixed labels (Cancel, Continue, row headings, the warning) come from `confirmAct
 - Focus always starts on **Cancel**, so a stray Enter never confirms.
 - For high risk, the confirm button is filled with the high-risk color and carries the action's own verb, so the person sees what they are committing to; Cancel stays an outlined, secondary button.
 - Reversibility is text plus icon (undo arrow or lock), never color alone. The undo arrow mirrors in RTL; the lock and warning icons do not.
-- Title, description, target, amount and button label sit in `<bdi>`, so English names and numbers inside Arabic text keep their order.
+- Title, description, target, amount and button label sit in `<bdi>`, so English names and numbers inside Arabic text keep their order. Text props take the locale's direction; wrap English names inside Arabic strings with `ltr()` from `src/i18n/bidi.ts` so punctuation next to them stays in place.
 
 ## Human-AI guidelines (Amershi et al., CHI 2019)
 
