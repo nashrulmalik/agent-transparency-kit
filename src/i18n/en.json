@@ -22,5 +22,24 @@
     "irreversibleWarning": "Once you continue, the agent can't reverse this. Check the details first.",
     "cancel": "Cancel",
     "confirm": "Continue"
+  },
+  "agentPlan": {
+    "eyebrow": "The agent's plan",
+    "summarySteps": "Steps",
+    "summaryHighRisk": "High risk",
+    "summaryIrreversible": "Can't be undone",
+    "status": {
+      "pending": "Not started",
+      "running": "In progress",
+      "done": "Done",
+      "failed": "Failed",
+      "skipped": "Skipped"
+    },
+    "reversible": "Can be undone",
+    "irreversible": "Can't be undone",
+    "edit": "Edit",
+    "approve": "Approve plan",
+    "reject": "Cancel",
+    "empty": "The agent hasn't made a plan yet."
   }
 }
