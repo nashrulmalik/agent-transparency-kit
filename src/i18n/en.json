@@ -51,5 +51,27 @@
     "retry": "Try again",
     "stop": "Stop the agent",
     "empty": "The agent hasn't started yet."
+  },
+  "actionReceipt": {
+    "eyebrow": "Receipt from the agent",
+    "outcome": {
+      "completed": "Completed",
+      "partial": "Finished with problems",
+      "stopped": "Stopped before the end",
+      "undone": "Undone"
+    },
+    "amount": "Amount",
+    "finishedAt": "Finished",
+    "reference": "Reference",
+    "stepsHeading": "What the agent did",
+    "stepReversible": "Can be undone",
+    "stepIrreversible": "Can't be undone",
+    "linksHeading": "Links",
+    "undoAvailable": "You can undo this.",
+    "undoUntil": "You can undo this until {time}.",
+    "undo": "Undo",
+    "irreversible": "This can't be undone.",
+    "undoneNote": "This task was undone.",
+    "empty": "The agent didn't take any steps."
   }
 }

@@ -14,7 +14,7 @@ Most agent interfaces are designed in English first. This kit explores what an a
 | `ActionTimeline` | Live progress per step: pending, running, done, failed, skipped (announced to screen readers) | G1, G11 |
 | `ConfirmAction` | A gate before risky or irreversible actions: what will happen, where, whether it can be undone | G10, G16 |
 | `RiskBadge` | Low / medium / high risk, shown with text and icon, never color alone | G16 |
-| `ActionReceipt` | After the task: what was done, what changed, links, and how to undo | G11, G18 |
+| `ActionReceipt` | After the task: what was done, what changed, links, and how to undo | G9, G11, G16 |
 | `UndoBar` | A time-limited undo for the last reversible action | G9, G17 |
 | `AssumptionNote` | Assumptions the agent made ("I assumed you meant the Jakarta office") so users can correct them | G2, G11 |
 | `HandoffPrompt` | The agent stops and asks the person to decide, sign in or confirm | G10 |

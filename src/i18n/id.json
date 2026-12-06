@@ -51,5 +51,27 @@
     "retry": "Coba lagi",
     "stop": "Hentikan agen",
     "empty": "Agen belum mulai."
+  },
+  "actionReceipt": {
+    "eyebrow": "Tanda terima dari agen",
+    "outcome": {
+      "completed": "Tugas selesai",
+      "partial": "Selesai dengan kendala",
+      "stopped": "Dihentikan sebelum selesai",
+      "undone": "Dibatalkan"
+    },
+    "amount": "Jumlah",
+    "finishedAt": "Selesai pada",
+    "reference": "No. referensi",
+    "stepsHeading": "Yang dilakukan agen",
+    "stepReversible": "Dapat dibatalkan",
+    "stepIrreversible": "Tidak dapat dibatalkan",
+    "linksHeading": "Tautan",
+    "undoAvailable": "Anda dapat membatalkan ini.",
+    "undoUntil": "Anda dapat membatalkan ini sampai {time}.",
+    "undo": "Batalkan",
+    "irreversible": "Ini tidak dapat dibatalkan.",
+    "undoneNote": "Tugas ini sudah dibatalkan.",
+    "empty": "Agen tidak menjalankan langkah apa pun."
   }
 }
