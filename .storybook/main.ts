@@ -11,5 +11,8 @@ export default defineMain({
     "@storybook/addon-a11y",
     "@storybook/addon-docs"
   ],
-  "framework": "@storybook/react-vite"
+  "framework": "@storybook/react-vite",
+  // Title of the static HTML, shown in link previews before the manager loads.
+  // `title` is a supported preset value but missing from StorybookConfig's type.
+  ...({ "title": "Agent Transparency Kit" } as object)
 });
