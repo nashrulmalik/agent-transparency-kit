@@ -21,6 +21,16 @@ Most agent interfaces are designed in English first. This kit explores what an a
 
 \* Mapped to Amershi et al., "Guidelines for Human-AI Interaction" (CHI 2019). See `DESIGN_RATIONALE.md`.
 
+### `ConfirmAction` in English, Indonesian and Arabic
+
+![ConfirmAction dialog for paying the electricity bill, shown in English, Bahasa Indonesia and Arabic (right-to-left), side by side](docs/screenshots/ConfirmAction.png)
+
+### `AgentPlan` in English, Indonesian and Arabic
+
+![AgentPlan with four bill-payment steps of low, medium and high risk, shown in English, Bahasa Indonesia and Arabic (right-to-left), side by side](docs/screenshots/AgentPlan.png)
+
+Screenshots of every component are in [`docs/screenshots/`](docs/screenshots/). Regenerate them with `pnpm screenshots`.
+
 ## Principles
 
 1. **Show the plan before the action.** People can only trust what they can see coming.

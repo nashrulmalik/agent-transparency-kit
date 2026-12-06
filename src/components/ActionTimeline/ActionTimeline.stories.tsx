@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { expect, fn } from "storybook/test";
 import preview from "../../../.storybook/preview";
+import { ltr } from "../../i18n/bidi";
 import { createT, useLocale, type Locale } from "../../i18n/useLocale";
 import type { AgentStep, StepStatus } from "../../types";
 import { ActionTimeline, type ActionTimelineProps } from "./ActionTimeline";
@@ -60,17 +61,17 @@ const demo: Record<
     goal: "دفع فاتورة الكهرباء لهذا الشهر",
     advance: "تقديم الوكيل التجريبي خطوة",
     steps: [
-      { title: "البحث عن أحدث فاتورة في بريدك", detail: "عُثر على فاتورة من Example Power Co. بتاريخ 1 ديسمبر." },
+      { title: "البحث عن أحدث فاتورة في بريدك", detail: `عُثر على فاتورة من ${ltr("Example Power Co.")} بتاريخ 1 ديسمبر.` },
       { title: "مقارنتها بفاتورة الشهر الماضي", detail: "قريبة من فاتورة الشهر الماضي." },
-      { title: "دفع الفاتورة من حسابك الرئيسي", detail: "Example Power Co. · رقم العميل 0000-0000" },
-      { title: "إرسال الإيصال إلى مدير المكتب", detail: "يُرسل من عنوانك إلى manager@example.com." },
+      { title: "دفع الفاتورة من حسابك الرئيسي", detail: `${ltr("Example Power Co.")} · رقم العميل 0000-0000` },
+      { title: "إرسال الإيصال إلى مدير المكتب", detail: `يُرسل من عنوانك إلى ${ltr("manager@example.com")}.` },
     ],
     long: {
       goal: "دفع فواتير الكهرباء والمياه والإنترنت لمكتب جاكرتا والفرعين الآخرين، ثم حفظ الإيصالات",
       step: {
         title: "دفع الفواتير الثلاث على التوالي من حساب العمل الرئيسي، ثم حفظ الإيصالات في مجلد المالية المشترك",
         detail:
-          "Example Power Co. · Example Water Utility · Example Internet Provider · 0000-0000، 1111-1111، 2222-2222. لم تستجب صفحة الدفع لدى المزوّد بعد 30 ثانية.",
+          `${ltr("Example Power Co.")} · ${ltr("Example Water Utility")} · ${ltr("Example Internet Provider")} · 0000-0000، 1111-1111، 2222-2222. لم تستجب صفحة الدفع لدى المزوّد بعد 30 ثانية.`,
       },
     },
   },

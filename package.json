@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build --quiet",
-    "test:a11y": "storybook build --quiet && playwright test"
+    "test:a11y": "storybook build --quiet && playwright test",
+    "screenshots": "storybook build --quiet && node scripts/screenshots.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

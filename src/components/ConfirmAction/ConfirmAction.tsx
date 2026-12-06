@@ -57,7 +57,7 @@ export function ConfirmAction({
   onConfirm,
   onCancel,
 }: ConfirmActionProps) {
-  const { locale, t } = useLocale();
+  const { locale, dir, t } = useLocale();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -125,7 +125,7 @@ export function ConfirmAction({
         <header className="flex flex-col items-start gap-2">
           <p className="text-sm text-muted">{t("confirmAction.eyebrow")}</p>
           <h2 id={titleId} className="text-xl font-semibold leading-tight">
-            <bdi>{title}</bdi>
+            <bdi dir={dir}>{title}</bdi>
           </h2>
           <RiskBadge risk={risk} />
         </header>
@@ -135,7 +135,7 @@ export function ConfirmAction({
             <div className="flex flex-col gap-0.5">
               <dt className="text-sm text-muted">{t("confirmAction.whatHappens")}</dt>
               <dd id={descId}>
-                <bdi>{description}</bdi>
+                <bdi dir={dir}>{description}</bdi>
               </dd>
             </div>
           )}
@@ -143,7 +143,7 @@ export function ConfirmAction({
             <div className="flex flex-col gap-0.5">
               <dt className="text-sm text-muted">{t("confirmAction.target")}</dt>
               <dd className="break-words">
-                <bdi>{target}</bdi>
+                <bdi dir={dir}>{target}</bdi>
               </dd>
             </div>
           )}
@@ -176,7 +176,7 @@ export function ConfirmAction({
               </span>
               {reversible && undoHint && (
                 <span className="text-sm text-muted">
-                  <bdi>{undoHint}</bdi>
+                  <bdi dir={dir}>{undoHint}</bdi>
                 </span>
               )}
             </dd>
@@ -208,7 +208,7 @@ export function ConfirmAction({
             onClick={onConfirm}
             className={`${button} border border-transparent hover:brightness-110 ${confirmTone}`}
           >
-            <bdi>{confirmLabel ?? t("confirmAction.confirm")}</bdi>
+            <bdi dir={dir}>{confirmLabel ?? t("confirmAction.confirm")}</bdi>
           </button>
         </div>
       </div>
