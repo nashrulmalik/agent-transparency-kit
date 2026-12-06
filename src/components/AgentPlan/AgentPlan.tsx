@@ -1,7 +1,8 @@
-import { useId, type ReactNode } from "react";
+import { useId } from "react";
 import { useLocale } from "../../i18n/useLocale";
 import type { AgentStep, StepStatus } from "../../types";
 import { RiskBadge } from "../RiskBadge";
+import { iconProps, statusIcons } from "../shared/stepStatus";
 
 export interface AgentPlanProps {
   /** What the agent is trying to do, in a few words, already localized, e.g. "Pay this month's bills". */
@@ -18,46 +19,7 @@ export interface AgentPlanProps {
   headingLevel?: 2 | 3 | 4;
 }
 
-const icon = {
-  className: "size-4 shrink-0",
-  viewBox: "0 0 16 16",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.5,
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-  "aria-hidden": true,
-  focusable: false,
-} as const;
-
-/* None of the status icons is directional, so none flips in RTL. */
-const statusIcons: Record<StepStatus, ReactNode> = {
-  pending: <circle cx="8" cy="8" r="6.25" strokeDasharray="2.5 2" />,
-  running: (
-    <>
-      <circle cx="8" cy="8" r="6.25" />
-      <path d="M8 4.5V8l2.25 1.5" />
-    </>
-  ),
-  done: (
-    <>
-      <circle cx="8" cy="8" r="6.25" />
-      <path d="M5.25 8.25 7 10l3.75-4" />
-    </>
-  ),
-  failed: (
-    <>
-      <circle cx="8" cy="8" r="6.25" />
-      <path d="m5.75 5.75 4.5 4.5M10.25 5.75l-4.5 4.5" />
-    </>
-  ),
-  skipped: (
-    <>
-      <circle cx="8" cy="8" r="6.25" />
-      <path d="M5.25 8h5.5" />
-    </>
-  ),
-};
+const icon = iconProps;
 
 const statusTone: Record<StepStatus, string> = {
   pending: "border-border-strong text-muted",
@@ -160,7 +122,7 @@ export function AgentPlan({
                         className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-sm font-medium leading-tight ${statusTone[step.status]}`}
                       >
                         <svg {...icon}>{statusIcons[step.status]}</svg>
-                        {t(`agentPlan.status.${step.status}`)}
+                        {t(`stepStatus.${step.status}`)}
                       </span>
                     </div>
 

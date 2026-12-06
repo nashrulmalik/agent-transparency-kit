@@ -158,7 +158,7 @@ export const InProgress = meta.story({
     await expect(canvas.getAllByRole("button", { name: new RegExp(`^${t("agentPlan.edit")} `) })).toHaveLength(1);
     const current = canvas.getByRole("listitem", { current: "step" });
     await expect(current).toHaveTextContent(copy.steps[2].title);
-    await expect(current).toHaveTextContent(t("agentPlan.status.running"));
+    await expect(current).toHaveTextContent(t("stepStatus.running"));
   },
 });
 
