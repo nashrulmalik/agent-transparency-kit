@@ -57,5 +57,28 @@
     "stop": "إيقاف الوكيل",
     "empty": "لم يبدأ الوكيل بعد.",
     "_review": "eyebrow: «تقدّم الوكيل» (the agent's progress) instead of a literal 'What the agent is doing' — natural enough as a small label above the goal? progress: «الخطوات المنجزة: ٢ من ٤» uses label + count to avoid plural forms. stop: «إيقاف الوكيل» vs «أوقِف الوكيل» (imperative) on a button."
+  },
+  "actionReceipt": {
+    "eyebrow": "إيصال من الوكيل",
+    "outcome": {
+      "completed": "اكتملت المهمة",
+      "partial": "انتهت مع مشكلات",
+      "stopped": "توقفت قبل الاكتمال",
+      "undone": "تم التراجع عنها"
+    },
+    "amount": "المبلغ",
+    "finishedAt": "وقت الانتهاء",
+    "reference": "الرقم المرجعي",
+    "stepsHeading": "ما قام به الوكيل",
+    "stepReversible": "يمكن التراجع عنها",
+    "stepIrreversible": "لا يمكن التراجع عنها",
+    "linksHeading": "روابط",
+    "undoAvailable": "يمكنك التراجع عن هذا.",
+    "undoUntil": "يمكنك التراجع عن هذا حتى {time}.",
+    "undo": "تراجع",
+    "irreversible": "لا يمكن التراجع عن هذا.",
+    "undoneNote": "تم التراجع عن هذه المهمة.",
+    "empty": "لم ينفّذ الوكيل أي خطوة.",
+    "_review": "outcome labels agree with «المهمة» (feminine), stepReversible/stepIrreversible agree with «خطوة» like agentPlan. eyebrow: «إيصال» reads as a payment receipt — does it still fit non-payment tasks, or is «ملخص ما أنجزه الوكيل» better? undo: «تراجع» as a button label vs «تراجَع عن المهمة»."
   }
 }

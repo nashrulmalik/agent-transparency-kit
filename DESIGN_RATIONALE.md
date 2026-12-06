@@ -53,3 +53,15 @@ Design decisions and the reasons behind them. Conventions live in `AGENTS.md`.
 - **No spinner.** A looping animation can't be tied to the `--atk-duration-*` tokens without stopping it completely under reduced motion; the clock icon and "In progress" label carry the running state instead.
 - **Shared status visuals.** The status icons moved to `src/components/shared/stepStatus.tsx` and the status labels to a top-level `stepStatus.*` catalog key, used by both `AgentPlan` and `ActionTimeline`, so a step reads the same in the plan and in the timeline.
 - **Arabic wording:** «تقدّم الوكيل» (the agent's progress) as the eyebrow rather than a literal "What the agent is doing"; «إيقاف الوكيل» for Stop. Marked for review.
+
+## ActionReceipt
+
+- **Outcome derived from the steps, not passed in.** Any failed step means "Finished with problems", any other unfinished step "Stopped before the end", otherwise "Completed". The receipt can't claim success that the steps don't show.
+- **Undo is always answered, one way or the other.** With `onUndo`, an Undo button with the deadline and how it works; without it, a lock note "This can't be undone" plus what to do instead (e.g. contact the provider). Silence about undo would leave people guessing at the moment it matters most.
+- **Whether undo is possible is the parent's call.** It depends on the provider and on time, not just on each step's `reversible` flag, so the component only shows each done step's reversibility as information and takes `onUndo` as the switch.
+- **Undo is outlined, not filled.** It is a correction rather than a commitment, the same weight as Stop in `ActionTimeline`. A parent that wants a confirmation puts `ConfirmAction` in front of it.
+- **Announce only the change to undone.** A receipt that appears is already on screen; reading it out would repeat it. The `role="status"` region is always mounted and gets text only when `undone` turns true, derived while rendering like `ActionTimeline`.
+- **The undo deadline is split out of the sentence** ("You can undo this until {time}.") so the date sits in its own `<time><bdi>`. Without vars `t()` leaves `{time}` in place, so the catalog keeps a whole sentence per language and word order stays free.
+- **Outcome labels don't reuse step status words.** In Indonesian "Selesai" is already the "Done" step status, so the outcome is "Tugas selesai"; a receipt-level label should not read like one more step.
+- **Guidelines:** mapped to G9, G11 and G16. The kit README used to list G18; G18 ("Notify users about changes") is about the AI's capabilities changing, so it is left out here.
+- **Arabic wording:** «إيصال» for receipt, outcome labels agree with «المهمة» (feminine). Marked for review.
