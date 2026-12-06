@@ -2,6 +2,10 @@
 
 Design decisions and the reasons behind them. Conventions live in `AGENTS.md`.
 
+## Approach
+
+Each component answers one question a person has while an AI agent acts for them: *What will it do? Is it risky? Can I undo it? What happened?* Decisions are grounded in the Guidelines for Human-AI Interaction (Amershi et al., CHI 2019) and mixed-initiative design principles (Horvitz, 1999), and are designed English-, Indonesian- and Arabic-first rather than translated afterwards.
+
 ## Tokens and Tailwind
 
 - **Tailwind's type scale, fonts and leading are mapped to `--atk-*` tokens** in `src/index.css` (`text-sm` → `--atk-text-sm`, and so on), not only colors and radius. Otherwise `text-sm` would quietly use Tailwind's own values and drift from the tokens. Tailwind's spacing scale (`0.25rem` steps) already matches the 4px spacing tokens, so it is left as is.
@@ -65,3 +69,15 @@ Design decisions and the reasons behind them. Conventions live in `AGENTS.md`.
 - **Outcome labels don't reuse step status words.** In Indonesian "Selesai" is already the "Done" step status, so the outcome is "Tugas selesai"; a receipt-level label should not read like one more step.
 - **Guidelines:** mapped to G9, G11 and G16. The kit README used to list G18; G18 ("Notify users about changes") is about the AI's capabilities changing, so it is left out here.
 - **Arabic wording:** «إيصال» for receipt, outcome labels agree with «المهمة» (feminine). Marked for review.
+
+## Limitations and next steps
+
+- **Not yet evaluated with users.** These are design hypotheses, informed by published guidelines, not findings.
+- **Arabic copy is not yet reviewed by a native speaker**; strings marked `_review` are provisional.
+- **Planned evaluation:** a task-based study with Indonesian- and Arabic-speaking participants comparing an agent flow with and without these components, measuring whether people can predict what the agent will do, notice high-risk and irreversible steps, and recover from mistakes.
+
+## References
+
+- Amershi, S. et al. (2019). Guidelines for Human-AI Interaction. *CHI 2019*.
+- Horvitz, E. (1999). Principles of Mixed-Initiative User Interfaces. *CHI 1999*.
+- Liao, Q. V., Gruen, D., Miller, S. (2020). Questioning the AI: Informing Design Practices for Explainable AI User Experiences. *CHI 2020*.
