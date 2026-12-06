@@ -29,3 +29,15 @@ Design decisions and the reasons behind them. Conventions live in `AGENTS.md`.
 - **"The agent is asking before it acts" eyebrow** makes clear the pause comes from the agent, not from an ordinary app confirmation.
 - **Demo amounts use a different currency per locale** (USD, IDR, SAR) to check `Intl` formatting and `<bdi>` with Latin and Arabic digits; it is demo data only.
 - **Arabic wording:** «الوكيل» for agent and «الوجهة» for "Where". Both marked for review.
+
+## AgentPlan
+
+- **Status, risk and reversibility on every step, as text plus icon.** Before approving, people need to see not only what the agent will do but which steps are risky and which can't be taken back (G2, G16). Status icons (dashed circle, clock, check, cross, minus) are not directional; "skipped" uses a minus rather than a skip-forward arrow so nothing has to flip in RTL.
+- **Summary as label + count** ("High risk 1", "Can't be undone 2") rather than a sentence. Arabic has six plural forms and the kit has no plural helper; a label and a number reads correctly in all three languages without one.
+- **Edit is per step and only on `pending` steps** (G9): correcting one step is cheaper than rejecting the plan. Steps that have run can't be edited, so the button is not shown rather than disabled.
+- **Approve and Cancel only while nothing has started** (all steps `pending` or `skipped`). After that, the plan is a record of progress; stopping a running agent is a different action and belongs with `ActionTimeline`.
+- **Approve is the filled button.** Unlike `ConfirmAction`, approving a plan is the expected path and does not itself run an irreversible step; high-risk steps are still meant to pass through `ConfirmAction` when the agent reaches them.
+- **No live region.** Status changes are announced by `ActionTimeline`; announcing them here too would read every change twice on a page that shows both.
+- **Ordered list with `role="list"` and an `aria-hidden` visible number.** The list gives screen readers the position; `role="list"` keeps it a list in Safari, which drops list semantics with `list-style: none`. The running step gets `aria-current="step"`.
+- **Status tokens mapped to Tailwind** (`--color-status-running`, `--color-status-running-bg`, `--color-status-done`) in `src/index.css`. The `--atk-status-*` tokens already existed with checked contrast; failed reuses the high-risk pair, pending and skipped use muted text.
+- **Arabic wording:** status labels agree with «خطوة» (feminine), «اعتماد الخطة» for "Approve plan". Marked for review.

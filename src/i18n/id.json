@@ -22,5 +22,24 @@
     "irreversibleWarning": "Setelah Anda melanjutkan, agen tidak bisa membatalkannya. Periksa detailnya dulu.",
     "cancel": "Batal",
     "confirm": "Lanjutkan"
+  },
+  "agentPlan": {
+    "eyebrow": "Rencana agen",
+    "summarySteps": "Langkah",
+    "summaryHighRisk": "Risiko tinggi",
+    "summaryIrreversible": "Tidak bisa dibatalkan",
+    "status": {
+      "pending": "Belum dimulai",
+      "running": "Sedang berjalan",
+      "done": "Selesai",
+      "failed": "Gagal",
+      "skipped": "Dilewati"
+    },
+    "reversible": "Bisa dibatalkan",
+    "irreversible": "Tidak bisa dibatalkan",
+    "edit": "Ubah",
+    "approve": "Setujui rencana",
+    "reject": "Batal",
+    "empty": "Agen belum membuat rencana."
   }
 }
