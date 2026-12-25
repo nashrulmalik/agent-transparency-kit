@@ -176,6 +176,8 @@ function Receipt({ scenario = "undoable", long = false, onUndo }: DemoArgs) {
         reference={paid ? "TRX-0000-0000-0000" : undefined}
         changes={paid ? (long ? [...copy.changes, copy.long.change] : copy.changes) : []}
         links={paid ? copy.links : []}
+        // Nothing was paid, and finding or comparing a bill changes nothing.
+        nothingToUndo={!paid}
         undone={undone}
         undoUntil={undoable ? undoUntil : undefined}
         undoHint={undoable ? copy.undoHint : paid ? copy.noUndoHint : undefined}
@@ -253,15 +255,19 @@ export const Partial = meta.story({
     await expect(canvas.getByText(copy.payFailed)).toBeVisible();
     await expect(canvas.queryByText(t("actionReceipt.amount"))).toBeNull();
     await expect(canvas.queryByRole("link")).toBeNull();
+    await expect(canvas.getByText(t("actionReceipt.nothingToUndo"))).toBeVisible();
   },
 });
 
-/** The person stopped the agent after the first step. */
+/** The person stopped the agent after the first step. Nothing changed, so there is nothing to undo. */
 export const Stopped = meta.story({
   args: { scenario: "stopped" },
   play: async ({ canvas, globals }) => {
     const { t } = labels(globals);
     await expect(canvas.getByText(t("actionReceipt.outcome.stopped"))).toBeVisible();
+    await expect(canvas.getByText(t("actionReceipt.nothingToUndo"))).toBeVisible();
+    await expect(canvas.queryByText(t("actionReceipt.irreversible"))).toBeNull();
+    await expect(canvas.queryByText(t("actionReceipt.stepReversible"))).toBeNull();
   },
 });
 

@@ -77,6 +77,7 @@
     "undoUntil": "يمكنك التراجع عن هذا حتى {time}.",
     "undo": "تراجع",
     "irreversible": "لا يمكن التراجع عن هذا.",
+    "nothingToUndo": "لا يوجد ما يمكن التراجع عنه.",
     "undoneNote": "تم التراجع عن هذه المهمة.",
     "empty": "لم ينفّذ الوكيل أي خطوة.",
     "_review": "eyebrow changed «إيصال» → «ملخص ما أنجزه الوكيل» (fits non-payment tasks). «تراجع» kept for Undo (standard Arabic UI label). Reviewed by Claude (not a native speaker); still needs a native Arabic check."
@@ -140,7 +141,7 @@
     "declined": "رفضتَ الخطة. لم ينفّذ الوكيل أي شيء.",
     "finished": "انتهى الوكيل. الإيصال موجود في هذه الصفحة.",
     "stopped": "توقف الوكيل. يوضح الإيصال ما قام به.",
-    "nothingToUndo": "لم يُدفع أي مبلغ، لذلك لا يوجد ما يمكن التراجع عنه.",
+    "nothingPaid": "لم يُدفع أي مبلغ.",
     "restart": "البدء من جديد",
     "_review": "New strings. The demo text in src/demo/billPaymentCopy.ts needs the same check. Written by Claude (not a native speaker); needs a native Arabic check."
   }

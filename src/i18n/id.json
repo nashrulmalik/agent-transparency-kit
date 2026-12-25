@@ -71,6 +71,7 @@
     "undoUntil": "Anda dapat membatalkan ini sampai {time}.",
     "undo": "Batalkan",
     "irreversible": "Ini tidak dapat dibatalkan.",
+    "nothingToUndo": "Tidak ada yang perlu dibatalkan.",
     "undoneNote": "Tugas ini sudah dibatalkan.",
     "empty": "Agen tidak menjalankan langkah apa pun."
   },
@@ -130,7 +131,7 @@
     "declined": "Anda menolak rencana ini. Agen tidak melakukan apa pun.",
     "finished": "Agen sudah selesai. Tanda terimanya ada di halaman ini.",
     "stopped": "Agen berhenti. Tanda terima menunjukkan apa yang sudah dilakukannya.",
-    "nothingToUndo": "Tidak ada yang dibayar, jadi tidak ada yang perlu dibatalkan.",
+    "nothingPaid": "Tidak ada yang dibayar.",
     "restart": "Mulai lagi"
   }
 }

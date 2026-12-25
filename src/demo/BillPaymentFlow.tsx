@@ -346,7 +346,8 @@ export function BillPaymentFlow({ stepMs = 1500, failFirstPayment = false }: Bil
                 : []
             }
             undoUntil={paid ? new Date(finishedAt.getTime() + DAY_MS) : undefined}
-            undoHint={paid ? copy.undoHint : t("billDemo.nothingToUndo")}
+            undoHint={paid ? copy.undoHint : t("billDemo.nothingPaid")}
+            nothingToUndo={!paid}
             onUndo={paid ? () => act({ type: "undoPayment" }) : undefined}
             undone={state.paymentUndone}
           />

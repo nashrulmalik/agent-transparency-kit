@@ -36,12 +36,18 @@ export interface ActionReceiptProps {
   changes?: ActionReceiptChange[];
   /** Where to see the result, e.g. the paid bill or the sent email. */
   links?: ActionReceiptLink[];
-  /** Undo the task. When given, an "Undo" button is shown; when left out, the receipt says it can't be undone. */
+  /** Undo the task. When given, an "Undo" button is shown; when left out, the receipt says it can't be undone, or see `nothingToUndo`. */
   onUndo?: () => void;
   /** Until when undo is possible. Shown next to the Undo button. */
   undoUntil?: Date;
   /** How undo works, or what to do instead when it is not possible. Already localized. */
   undoHint?: string;
+  /**
+   * The task changed nothing, e.g. it was stopped before paying. Without `onUndo`, the receipt then says there is
+   * nothing to undo instead of "can't be undone". Defaults to true only when no step ran: a failed step may have
+   * changed something, so say so yourself when you know it did not.
+   */
+  nothingToUndo?: boolean;
   /** The task has been undone. Hides the Undo button and is announced when it turns true. */
   undone?: boolean;
   /** Heading level of the goal, so the receipt fits the page outline. Defaults to 2. */
@@ -71,6 +77,15 @@ const lockIcon = (
   <svg {...iconProps}>
     <rect x="3" y="7" width="10" height="7" rx="1.5" />
     <path d="M5.25 7V5a2.75 2.75 0 0 1 5.5 0v2" />
+  </svg>
+);
+
+/* Info circle: neither a success nor a warning. Not directional. */
+const infoIcon = (
+  <svg {...iconProps}>
+    <circle cx="8" cy="8" r="6.25" />
+    <path d="M8 7.25v3.5" />
+    <path d="M8 5v.01" />
   </svg>
 );
 
@@ -109,6 +124,7 @@ export function ActionReceipt({
   onUndo,
   undoUntil,
   undoHint,
+  nothingToUndo = steps.every((s) => s.status === "pending" || s.status === "skipped"),
   undone = false,
   headingLevel = 2,
 }: ActionReceiptProps) {
@@ -141,6 +157,7 @@ export function ActionReceipt({
   const [undoUntilBefore = "", undoUntilAfter = ""] = t("actionReceipt.undoUntil").split("{time}");
 
   const outcome = outcomeOf(steps, undone);
+  const showNothingToUndo = nothingToUndo && !onUndo && !undone;
   const { icon: outcomeIcon, tone: outcomeTone } = outcomeVisual[outcome];
 
   const button =
@@ -232,7 +249,8 @@ export function ActionReceipt({
                   </p>
                   <p className="flex flex-wrap gap-x-3 gap-y-0.5 text-sm">
                     <span className={`font-medium ${labelTone[step.status]}`}>{t(`stepStatus.${step.status}`)}</span>
-                    {step.status === "done" && (
+                    {/* "Can be undone" on a step would contradict "nothing to undo" below. */}
+                    {step.status === "done" && !showNothingToUndo && (
                       <span className="inline-flex items-center gap-1 text-muted">
                         {step.reversible ? undoIcon : lockIcon}
                         {step.reversible ? t("actionReceipt.stepReversible") : t("actionReceipt.stepIrreversible")}
@@ -307,9 +325,11 @@ export function ActionReceipt({
         </div>
       ) : (
         <div className="flex items-start gap-2 rounded-md bg-surface-subtle p-3 text-sm">
-          <span className="mt-0.5">{lockIcon}</span>
+          <span className="mt-0.5">{showNothingToUndo ? infoIcon : lockIcon}</span>
           <div className="flex min-w-0 flex-col gap-0.5">
-            <p className="font-medium">{t("actionReceipt.irreversible")}</p>
+            <p className="font-medium">
+              {showNothingToUndo ? t("actionReceipt.nothingToUndo") : t("actionReceipt.irreversible")}
+            </p>
             {undoHint && (
               <p className="break-words text-muted">
                 <bdi dir={dir}>{undoHint}</bdi>

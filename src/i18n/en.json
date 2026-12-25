@@ -71,6 +71,7 @@
     "undoUntil": "You can undo this until {time}.",
     "undo": "Undo",
     "irreversible": "This can't be undone.",
+    "nothingToUndo": "There is nothing to undo.",
     "undoneNote": "This task was undone.",
     "empty": "The agent didn't take any steps."
   },
@@ -130,7 +131,7 @@
     "declined": "You turned the plan down. The agent did nothing.",
     "finished": "The agent has finished. The receipt is on this page.",
     "stopped": "The agent stopped. The receipt shows what it did.",
-    "nothingToUndo": "Nothing was paid, so there is nothing to take back.",
+    "nothingPaid": "Nothing was paid.",
     "restart": "Start again"
   }
 }

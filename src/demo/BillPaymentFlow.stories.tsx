@@ -137,7 +137,9 @@ export const CancelAndStop = meta.story({
     await userEvent.click(await button(t("handoffPrompt.stop")));
     const receipt = await screen.findByRole("region", { name: copy.goal });
     await expect(receipt).toHaveTextContent(t("actionReceipt.outcome.stopped"));
-    await expect(receipt).toHaveTextContent(t("billDemo.nothingToUndo"));
+    await expect(receipt).toHaveTextContent(t("actionReceipt.nothingToUndo"));
+    await expect(receipt).toHaveTextContent(t("billDemo.nothingPaid"));
+    await expect(receipt).not.toHaveTextContent(t("actionReceipt.irreversible"));
     await expect(receipt).not.toHaveTextContent("TRX-");
   },
 });
