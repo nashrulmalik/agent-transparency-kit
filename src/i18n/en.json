@@ -104,5 +104,22 @@
     "announceNew": "The agent assumed: {text}",
     "announceConfirmed": "Confirmed: {text}",
     "announceCorrected": "Changed to: {answer}"
+  },
+  "handoffPrompt": {
+    "eyebrow": "The agent stopped and needs you",
+    "soFar": "Done so far:",
+    "submit": "Send my choice",
+    "errorPick": "Choose an option first.",
+    "signIn": "Sign in to {service}",
+    "newTab": "(opens in a new tab)",
+    "checkAddress": "This opens {host}. Check that the address is right before you sign in.",
+    "badAddress": "The agent gave an address that can't be opened safely. Go to the service yourself, or stop the task.",
+    "signedIn": "I've signed in",
+    "yes": "Yes",
+    "no": "No",
+    "stop": "Stop the task",
+    "announce": "The agent stopped and needs you: {title}",
+    "sent": "Your answer was sent to the agent.",
+    "stopSent": "You asked the agent to stop."
   }
 }

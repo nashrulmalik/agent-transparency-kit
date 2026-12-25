@@ -104,5 +104,22 @@
     "announceNew": "Agen berasumsi: {text}",
     "announceConfirmed": "Dikonfirmasi: {text}",
     "announceCorrected": "Diubah menjadi: {answer}"
+  },
+  "handoffPrompt": {
+    "eyebrow": "Agen berhenti dan membutuhkan Anda",
+    "soFar": "Yang sudah dilakukan:",
+    "submit": "Kirim pilihan saya",
+    "errorPick": "Pilih salah satu dulu.",
+    "signIn": "Masuk ke {service}",
+    "newTab": "(terbuka di tab baru)",
+    "checkAddress": "Tautan ini membuka {host}. Pastikan alamatnya benar sebelum Anda masuk.",
+    "badAddress": "Alamat dari agen tidak aman untuk dibuka. Buka sendiri situs layanannya, atau hentikan tugas ini.",
+    "signedIn": "Saya sudah masuk",
+    "yes": "Ya",
+    "no": "Tidak",
+    "stop": "Hentikan tugas",
+    "announce": "Agen berhenti dan membutuhkan Anda: {title}",
+    "sent": "Jawaban Anda sudah dikirim ke agen.",
+    "stopSent": "Anda meminta agen berhenti."
   }
 }

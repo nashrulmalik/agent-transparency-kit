@@ -27,6 +27,7 @@ const components: { name: string; story: string; selector: string }[] = [
   // Only the bar, not the demo button above it.
   { name: "UndoBar", story: "components-undobar--default", selector: "#storybook-root section" },
   { name: "AssumptionNote", story: "components-assumptionnote--default", selector: "#storybook-root section" },
+  { name: "HandoffPrompt", story: "components-handoffprompt--default", selector: "#storybook-root section" },
 ];
 
 const locales = [

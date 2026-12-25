@@ -87,7 +87,7 @@ Each component answers one question a person has while an AI agent acts for them
 
 ## AssumptionNote
 
-- **Assumptions are shown, not asked up front.** Stopping for every small doubt makes an agent tiring; guessing silently makes it untrustworthy. The agent goes ahead with a visible guess the person can correct. A doubt that should stop the work belongs in `ConfirmAction` or the planned `HandoffPrompt`.
+- **Assumptions are shown, not asked up front.** Stopping for every small doubt makes an agent tiring; guessing silently makes it untrustworthy. The agent goes ahead with a visible guess the person can correct. A doubt that should stop the work belongs in `ConfirmAction` or `HandoffPrompt`.
 - **Each assumption can say why** ("Your last three bills were for this office"). The reason lets people judge the guess instead of only accepting or rejecting it.
 - **No confidence score.** A percentage looks precise, but the component can't know whether it is calibrated. "Not confirmed yet" says plainly that this is a guess.
 - **Correct in place.** The form opens under the assumption, with likely alternatives first and always "Something else": the agent's list can be as wrong as its guess.
@@ -100,6 +100,19 @@ Each component answers one question a person has while an AI agent acts for them
 - **The question-mark icon flips in RTL,** because Arabic writes it mirrored (؟).
 - **Guidelines:** mapped to G9 (efficient correction), G10 (disambiguate when in doubt) and G11 (why). The kit README used to list G2; G2 is about how well the system performs overall, so it is left out here.
 - **Arabic wording:** «افتراض» for assumption. Marked for review.
+
+## HandoffPrompt
+
+- **Different from `ConfirmAction`.** `ConfirmAction` is a gate before something the agent is able to do. `HandoffPrompt` is for what the agent can't or shouldn't do itself: choose between equals, sign in, or check something in the real world. It is not a dialog, because the person may need to look elsewhere on the page, or in another tab, to answer.
+- **Says why it stopped and what is already done.** Someone who comes back later needs both to pick up the thread, and "nothing has been paid" is often the first thing they want to know.
+- **No password field, ever.** Signing in happens on the service's own page. A prompt written by an agent that asks for a password is exactly what a phishing page looks like, and people should not learn to trust one.
+- **The sign-in address is shown, not only the service name.** Both come from the agent, which may have been misled by a page or an email it read. The host is taken from the real link with the URL parser, so the text can't differ from where the link goes, and look-alike letters show up in their `xn--` form. Only `http` and `https` links open. This helps people notice a wrong address; it does not prove that an address is right.
+- **Yes and No look the same,** and no option is preselected. The agent is asking because it doesn't know; the design should not hint at an answer.
+- **Stop the task is always separate from the answers,** so ending the task is never mistaken for one of them.
+- **One answer per request.** The controls go away once an answer is sent. To ask again, the parent passes a new `id`, with a `reason` that says what went wrong.
+- **Polite announcement, no focus change.** The agent is waiting, so nothing is lost if the person finishes their sentence first. After answering, focus stays at the prompt's place instead of jumping to the top of the page.
+- **Guidelines:** mapped to G10 (ask when in doubt) and G11 (why it stopped).
+- **Arabic wording:** «توقف الوكيل ويحتاج إليك» for the eyebrow. Marked for review.
 
 ## Limitations and next steps
 

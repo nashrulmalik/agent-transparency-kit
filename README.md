@@ -4,7 +4,7 @@ UI components that help people understand, check and correct what an AI agent is
 
 Most agent interfaces are designed in English first. This kit explores what an agent's plan, actions, risks and mistakes should look like for users in the Global South, where interfaces are often used in a second language or in a right-to-left script.
 
-> Status: work in progress. This is a design and engineering exploration, not a user-tested product. No user studies have been run yet. Seven of the eight components are built; `HandoffPrompt` and the end-to-end demo are planned.
+> Status: work in progress. This is a design and engineering exploration, not a user-tested product. No user studies have been run yet. All eight components are built; the end-to-end demo is planned.
 
 ## Components
 
@@ -17,12 +17,7 @@ Most agent interfaces are designed in English first. This kit explores what an a
 | `ActionReceipt` | After the task: what was done, what changed, links, and how to undo | G9, G11, G16 |
 | `UndoBar` | A time-limited undo for the last reversible action, right after it happens | G8, G9 |
 | `AssumptionNote` | Assumptions the agent made ("You meant the Jakarta office") and why, so users can confirm or correct them | G9, G10, G11 |
-
-**Planned, not built yet:**
-
-| Component | What it will show | Guideline* |
-|---|---|---|
-| `HandoffPrompt` | The agent stops and asks the person to decide, sign in or confirm | G10 |
+| `HandoffPrompt` | The agent stops and asks the person to decide, sign in or check something it can't | G10, G11 |
 
 \* Mapped to Amershi et al., "Guidelines for Human-AI Interaction" (CHI 2019). See `DESIGN_RATIONALE.md`.
 
@@ -70,7 +65,7 @@ agent-transparency-kit/
 │   │   ├── ActionReceipt/
 │   │   ├── UndoBar/
 │   │   ├── AssumptionNote/
-│   │   └── HandoffPrompt/      # planned
+│   │   └── HandoffPrompt/
 │   └── demo/BillPaymentFlow.tsx  # planned
 ├── tests/a11y.spec.ts       # axe-core on every story, in all three locales
 └── docs/screenshots/        # EN / ID / AR side by side

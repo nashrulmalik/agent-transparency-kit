@@ -113,5 +113,23 @@
     "announceConfirmed": "تم التأكيد: {text}",
     "announceCorrected": "تم التغيير إلى: {answer}",
     "_review": "New strings. status.confirmed and status.corrected address the reader in the masculine singular («أكّدتَ», «غيّرتَ»); check whether a neutral form reads better. Written by Claude (not a native speaker); needs a native Arabic check."
+  },
+  "handoffPrompt": {
+    "eyebrow": "توقف الوكيل ويحتاج إليك",
+    "soFar": "ما تم حتى الآن:",
+    "submit": "إرسال اختياري",
+    "errorPick": "اختر أحد الخيارات أولًا.",
+    "signIn": "تسجيل الدخول إلى {service}",
+    "newTab": "(يُفتح في علامة تبويب جديدة)",
+    "checkAddress": "يفتح هذا الرابط {host}. تأكد من صحة العنوان قبل تسجيل الدخول.",
+    "badAddress": "قدّم الوكيل عنوانًا لا يمكن فتحه بأمان. انتقل إلى موقع الخدمة بنفسك، أو أوقف المهمة.",
+    "signedIn": "سجّلتُ الدخول",
+    "yes": "نعم",
+    "no": "لا",
+    "stop": "إيقاف المهمة",
+    "announce": "توقف الوكيل ويحتاج إليك: {title}",
+    "sent": "أُرسلت إجابتك إلى الوكيل.",
+    "stopSent": "طلبتَ من الوكيل التوقف.",
+    "_review": "New strings. stopSent addresses the reader in the masculine singular («طلبتَ»). Written by Claude (not a native speaker); needs a native Arabic check."
   }
 }
