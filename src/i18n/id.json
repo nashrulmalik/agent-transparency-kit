@@ -73,5 +73,13 @@
     "irreversible": "Ini tidak dapat dibatalkan.",
     "undoneNote": "Tugas ini sudah dibatalkan.",
     "empty": "Agen tidak menjalankan langkah apa pun."
+  },
+  "undoBar": {
+    "label": "Batalkan tindakan terakhir",
+    "announce": "{message} Anda dapat membatalkannya.",
+    "timeLeft": "Sisa waktu untuk membatalkan: {time}",
+    "undo": "Batalkan",
+    "undone": "Tindakan ini sudah dibatalkan.",
+    "dismiss": "Tutup"
   }
 }

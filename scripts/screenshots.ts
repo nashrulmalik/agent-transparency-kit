@@ -24,6 +24,8 @@ const components: { name: string; story: string; selector: string }[] = [
   { name: "AgentPlan", story: "components-agentplan--default", selector: "#storybook-root > *" },
   { name: "ActionTimeline", story: "components-actiontimeline--default", selector: "#storybook-root > *" },
   { name: "ActionReceipt", story: "components-actionreceipt--default", selector: "#storybook-root > *" },
+  // Only the bar, not the demo button above it.
+  { name: "UndoBar", story: "components-undobar--default", selector: "#storybook-root section" },
 ];
 
 const locales = [
@@ -153,6 +155,8 @@ async function main() {
       reducedMotion: "reduce", // --atk-duration-* drop to 0ms, so nothing is mid-animation
     });
     const page = await context.newPage();
+    // A fixed clock keeps UndoBar's time left at its starting value, so the images are reproducible.
+    await page.clock.setFixedTime(new Date("2026-12-01T09:30:00Z"));
     for (const { name, story, selector } of components) {
       const shots: Buffer[] = [];
       for (const { code } of locales) shots.push(await capture(page, base, story, selector, code));

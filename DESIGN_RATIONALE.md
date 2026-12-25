@@ -72,6 +72,19 @@ Each component answers one question a person has while an AI agent acts for them
 - **Guidelines:** mapped to G9, G11 and G16. The kit README used to list G18; G18 ("Notify users about changes") is about the AI's capabilities changing, so it is left out here.
 - **Arabic wording:** «إيصال» for receipt, outcome labels agree with «المهمة» (feminine). Marked for review.
 
+## UndoBar
+
+- **A shortcut, not the only way back.** The bar goes away; the lasting undo lives in `ActionReceipt`. People who read slowly, use a screen reader or look away for a moment must not lose the chance to undo, so an app should offer both, or pass `durationMs={null}`.
+- **The clock stops while the person is using the bar** (pointer over it, or keyboard focus inside) and while the tab is hidden. This reduces the time pressure but does not by itself meet WCAG 2.2.1 (Timing Adjustable), which is why the lasting undo matters.
+- **Only `:focus-visible` pauses.** A mouse click also moves focus, and would otherwise hold the bar open until the next click elsewhere.
+- **The clock also stops once Undo is pressed**, so a slow undo can't time out halfway. "This was undone" appears only when the parent sets `undone`; the component never claims success itself.
+- **Time left as text, no shrinking bar.** A looping or shrinking animation can't use the `--atk-duration-*` tokens and disappears under reduced motion. `Intl.NumberFormat` with `unit: "second"` picks the right form in each language, so no plural rules are needed.
+- **Never takes focus when it appears.** It is announced through an always-mounted `role="status"` region with what happened and that it can be undone. The countdown is outside that region, so it is not read out every second.
+- **Focus is not lost.** After a keyboard undo, focus moves to Dismiss because the Undo button is gone; dismissing returns focus to where the person came from.
+- **Undo is outlined**, the same weight as in `ActionReceipt`.
+- **Guidelines:** mapped to G9 (efficient correction) and G8 (easy to dismiss or ignore). The kit README used to list G17; G17 ("Provide global controls") is about settings for the whole system, so it is left out here.
+- **Arabic wording:** «تراجع» as in the receipt. Marked for review.
+
 ## Limitations and next steps
 
 - **Not yet evaluated with users.** These are design hypotheses, informed by published guidelines, not findings.

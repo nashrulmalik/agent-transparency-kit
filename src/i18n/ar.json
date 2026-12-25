@@ -80,5 +80,14 @@
     "undoneNote": "تم التراجع عن هذه المهمة.",
     "empty": "لم ينفّذ الوكيل أي خطوة.",
     "_review": "eyebrow changed «إيصال» → «ملخص ما أنجزه الوكيل» (fits non-payment tasks). «تراجع» kept for Undo (standard Arabic UI label). Reviewed by Claude (not a native speaker); still needs a native Arabic check."
+  },
+  "undoBar": {
+    "label": "التراجع عن آخر إجراء",
+    "announce": "{message} يمكنك التراجع عن هذا.",
+    "timeLeft": "الوقت المتبقي للتراجع: {time}",
+    "undo": "تراجع",
+    "undone": "تم التراجع عن هذا الإجراء.",
+    "dismiss": "إغلاق",
+    "_review": "New strings. «تراجع» matches actionReceipt.undo. Written by Claude (not a native speaker); needs a native Arabic check."
   }
 }

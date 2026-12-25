@@ -73,5 +73,13 @@
     "irreversible": "This can't be undone.",
     "undoneNote": "This task was undone.",
     "empty": "The agent didn't take any steps."
+  },
+  "undoBar": {
+    "label": "Undo the last action",
+    "announce": "{message} You can undo this.",
+    "timeLeft": "Time left to undo: {time}",
+    "undo": "Undo",
+    "undone": "This was undone.",
+    "dismiss": "Dismiss"
   }
 }
