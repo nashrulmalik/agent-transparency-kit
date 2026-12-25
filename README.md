@@ -4,7 +4,7 @@ UI components that help people understand, check and correct what an AI agent is
 
 Most agent interfaces are designed in English first. This kit explores what an agent's plan, actions, risks and mistakes should look like for users in the Global South, where interfaces are often used in a second language or in a right-to-left script.
 
-> Status: work in progress. This is a design and engineering exploration, not a user-tested product. No user studies have been run yet.
+> Status: work in progress. This is a design and engineering exploration, not a user-tested product. No user studies have been run yet. Five of the eight components are built; the rest, and the end-to-end demo, are planned.
 
 ## Components
 
@@ -15,6 +15,11 @@ Most agent interfaces are designed in English first. This kit explores what an a
 | `ConfirmAction` | A gate before risky or irreversible actions: what will happen, where, whether it can be undone | G10, G16 |
 | `RiskBadge` | Low / medium / high risk, shown with text and icon, never color alone | G16 |
 | `ActionReceipt` | After the task: what was done, what changed, links, and how to undo | G9, G11, G16 |
+
+**Planned, not built yet:**
+
+| Component | What it will show | Guideline* |
+|---|---|---|
 | `UndoBar` | A time-limited undo for the last reversible action | G9, G17 |
 | `AssumptionNote` | Assumptions the agent made ("I assumed you meant the Jakarta office") so users can correct them | G2, G11 |
 | `HandoffPrompt` | The agent stops and asks the person to decide, sign in or confirm | G10 |
@@ -39,9 +44,9 @@ Screenshots of every component are in [`docs/screenshots/`](docs/screenshots/). 
 4. **Language is not a translation layer.** Layouts use logical CSS properties, so RTL works by design; copy is written per language, not machine-translated.
 5. **Accessible by default.** Keyboard operable, ARIA live regions for progress, respects reduced motion, WCAG 2.2 AA contrast.
 
-## Demo scenario
+## Demo scenario (planned)
 
-An agent pays a monthly electricity bill on the user's behalf (dummy data only): it plans the steps, asks before paying, shows a receipt and offers undo where the provider allows it. The same flow runs in English, Indonesian and Arabic.
+An agent pays a monthly electricity bill on the user's behalf (dummy data only): it plans the steps, asks before paying, shows a receipt and offers undo where the provider allows it. The same flow will run in English, Indonesian and Arabic. Most component stories already use this scenario; the end-to-end demo is not built yet.
 
 ## Stack
 
@@ -63,10 +68,10 @@ agent-transparency-kit/
 │   │   ├── ConfirmAction/
 │   │   ├── RiskBadge/
 │   │   ├── ActionReceipt/
-│   │   ├── UndoBar/
-│   │   ├── AssumptionNote/
-│   │   └── HandoffPrompt/
-│   └── demo/BillPaymentFlow.tsx
+│   │   ├── UndoBar/            # planned
+│   │   ├── AssumptionNote/     # planned
+│   │   └── HandoffPrompt/      # planned
+│   └── demo/BillPaymentFlow.tsx  # planned
 ├── tests/a11y.spec.ts       # axe-core on every story, in all three locales
 └── docs/screenshots/        # EN / ID / AR side by side
 ```
