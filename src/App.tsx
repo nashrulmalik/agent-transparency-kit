@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { RiskBadge } from "./components";
+import { BillPaymentFlow } from "./demo/BillPaymentFlow";
 import { LOCALES, LocaleProvider, useLocale, type Locale } from "./i18n/useLocale";
 
 type Theme = "light" | "dark";
@@ -44,11 +44,8 @@ function Showcase({
           </select>
         </label>
       </div>
-      <div className="flex flex-wrap gap-3">
-        <RiskBadge risk="low" />
-        <RiskBadge risk="medium" />
-        <RiskBadge risk="high" />
-      </div>
+      <p className="text-muted">{t("billDemo.intro")}</p>
+      <BillPaymentFlow />
     </main>
   );
 }

@@ -4,7 +4,7 @@ UI components that help people understand, check and correct what an AI agent is
 
 Most agent interfaces are designed in English first. This kit explores what an agent's plan, actions, risks and mistakes should look like for users in the Global South, where interfaces are often used in a second language or in a right-to-left script.
 
-> Status: work in progress. This is a design and engineering exploration, not a user-tested product. No user studies have been run yet. All eight components are built; the end-to-end demo is planned.
+> Status: work in progress. This is a design and engineering exploration, not a user-tested product. No user studies have been run yet. All eight components and an end-to-end demo are built.
 
 ## Components
 
@@ -39,9 +39,11 @@ Screenshots of every component are in [`docs/screenshots/`](docs/screenshots/). 
 4. **Language is not a translation layer.** Layouts use logical CSS properties, so RTL works by design; copy is written per language, not machine-translated.
 5. **Accessible by default.** Keyboard operable, ARIA live regions for progress, respects reduced motion, WCAG 2.2 AA contrast.
 
-## Demo scenario (planned)
+## Demo
 
-An agent pays a monthly electricity bill on the user's behalf (dummy data only): it plans the steps, asks before paying, shows a receipt and offers undo where the provider allows it. The same flow will run in English, Indonesian and Arabic. Most component stories already use this scenario; the end-to-end demo is not built yet.
+An agent pays an electricity bill on the user's behalf (dummy data only). It shows its plan, stops to ask which of two bills to pay, lists what it assumed, asks before paying, and ends with a receipt and undo. The person can turn the plan down or stop the agent along the way. The same flow runs in English, Indonesian and Arabic, and uses all eight components.
+
+Try it in the [Storybook](https://nashrulmalik.github.io/agent-transparency-kit/?path=/story/demo-bill-payment--default), or run `pnpm dev`. The agent is pretend: the steps are timers, and nothing leaves the page.
 
 ## Stack
 
@@ -66,7 +68,7 @@ agent-transparency-kit/
 │   │   ├── UndoBar/
 │   │   ├── AssumptionNote/
 │   │   └── HandoffPrompt/
-│   └── demo/BillPaymentFlow.tsx  # planned
+│   └── demo/                # BillPaymentFlow.tsx: all eight components in one flow
 ├── tests/a11y.spec.ts       # axe-core on every story, in all three locales
 └── docs/screenshots/        # EN / ID / AR side by side
 ```

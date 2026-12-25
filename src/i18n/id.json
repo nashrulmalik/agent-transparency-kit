@@ -121,5 +121,16 @@
     "announce": "Agen berhenti dan membutuhkan Anda: {title}",
     "sent": "Jawaban Anda sudah dikirim ke agen.",
     "stopSent": "Anda meminta agen berhenti."
+  },
+  "billDemo": {
+    "intro": "Agen tiruan membayar tagihan listrik, langkah demi langkah. Semua datanya rekaan, dan tidak ada yang dikirim keluar dari halaman ini.",
+    "readyTitle": "Pembayaran siap",
+    "readyText": "Belum ada yang dibayar. Periksa dulu asumsi agen, lalu tinjau pembayarannya.",
+    "review": "Tinjau pembayaran",
+    "declined": "Anda menolak rencana ini. Agen tidak melakukan apa pun.",
+    "finished": "Agen sudah selesai. Tanda terimanya ada di halaman ini.",
+    "stopped": "Agen berhenti. Tanda terima menunjukkan apa yang sudah dilakukannya.",
+    "nothingToUndo": "Tidak ada yang dibayar, jadi tidak ada yang perlu dibatalkan.",
+    "restart": "Mulai lagi"
   }
 }

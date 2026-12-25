@@ -114,6 +114,16 @@ Each component answers one question a person has while an AI agent acts for them
 - **Guidelines:** mapped to G10 (ask when in doubt) and G11 (why it stopped).
 - **Arabic wording:** «توقف الوكيل ويحتاج إليك» for the eyebrow. Marked for review.
 
+## Bill-payment demo
+
+- **One active request at a time.** The plan, the question, the review and the receipt each take the top of the page in turn, with the timeline below, so it is always clear whether the agent or the person has the next move.
+- **Assumptions are checked before the confirmation, with no time pressure.** `ConfirmAction` is modal, so an assumption could not be corrected behind it. The agent waits at "The payment is ready" until the person asks to review it.
+- **What the person corrects shows up in what follows:** the account in the confirmation and the receipt, the folder in the undo bar. Otherwise correcting would look like it did nothing.
+- **A failed payment goes back to the review.** Trying again is a new payment, so it gets its own confirmation.
+- **Stop is not offered while a payment is on its way.** The agent could not keep that promise. Cancelling the payment is offered on the receipt instead.
+- **Two kinds of undo.** `UndoBar` takes back the last small step (saving the receipt); the receipt takes back the payment, for as long as the provider allows.
+- **Focus stays in the demo.** Each phase replaces the button that was just pressed, so focus moves to the demo's container instead of the top of the page.
+
 ## Limitations and next steps
 
 - **Not yet evaluated with users.** These are design hypotheses, informed by published guidelines, not findings.

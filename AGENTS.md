@@ -31,7 +31,7 @@ src/tokens/tokens.css        # the only place colors, type, spacing, radius, mot
 src/i18n/{en,id,ar}.json     # all user-facing strings
 src/i18n/useLocale.ts        # returns { locale, dir, t } and sets <html lang dir>
 src/components/<Name>/       # <Name>.tsx, <Name>.stories.tsx, README.md, index.ts
-src/demo/BillPaymentFlow.tsx # end-to-end demo with dummy data
+src/demo/BillPaymentFlow.tsx # end-to-end demo with dummy data (agent text in billPaymentCopy.ts)
 tests/a11y.spec.ts
 ```
 

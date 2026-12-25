@@ -131,5 +131,17 @@
     "sent": "أُرسلت إجابتك إلى الوكيل.",
     "stopSent": "طلبتَ من الوكيل التوقف.",
     "_review": "New strings. stopSent addresses the reader in the masculine singular («طلبتَ»). Written by Claude (not a native speaker); needs a native Arabic check."
+  },
+  "billDemo": {
+    "intro": "وكيل تجريبي يدفع فاتورة كهرباء خطوة بخطوة. جميع البيانات وهمية، ولا يُرسل أي شيء خارج هذه الصفحة.",
+    "readyTitle": "الدفع جاهز",
+    "readyText": "لم يُدفع أي مبلغ بعد. تحقق مما افترضه الوكيل، ثم راجع الدفع.",
+    "review": "مراجعة الدفع",
+    "declined": "رفضتَ الخطة. لم ينفّذ الوكيل أي شيء.",
+    "finished": "انتهى الوكيل. الإيصال موجود في هذه الصفحة.",
+    "stopped": "توقف الوكيل. يوضح الإيصال ما قام به.",
+    "nothingToUndo": "لم يُدفع أي مبلغ، لذلك لا يوجد ما يمكن التراجع عنه.",
+    "restart": "البدء من جديد",
+    "_review": "New strings. The demo text in src/demo/billPaymentCopy.ts needs the same check. Written by Claude (not a native speaker); needs a native Arabic check."
   }
 }

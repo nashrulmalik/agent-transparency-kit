@@ -121,5 +121,16 @@
     "announce": "The agent stopped and needs you: {title}",
     "sent": "Your answer was sent to the agent.",
     "stopSent": "You asked the agent to stop."
+  },
+  "billDemo": {
+    "intro": "A pretend agent pays an electricity bill, one step at a time. All data is made up, and nothing leaves this page.",
+    "readyTitle": "The payment is ready",
+    "readyText": "Nothing has been paid yet. Check what the agent assumed, then review the payment.",
+    "review": "Review the payment",
+    "declined": "You turned the plan down. The agent did nothing.",
+    "finished": "The agent has finished. The receipt is on this page.",
+    "stopped": "The agent stopped. The receipt shows what it did.",
+    "nothingToUndo": "Nothing was paid, so there is nothing to take back.",
+    "restart": "Start again"
   }
 }

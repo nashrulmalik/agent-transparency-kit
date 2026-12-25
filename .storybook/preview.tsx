@@ -47,7 +47,7 @@ export default definePreview({
   parameters: {
     a11y: { test: 'error' },
     options: {
-      storySort: { order: ['Introduction', 'Components'] },
+      storySort: { order: ['Introduction', 'Demo', 'Components'] },
     },
     controls: {
       matchers: {
