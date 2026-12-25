@@ -85,6 +85,22 @@ Each component answers one question a person has while an AI agent acts for them
 - **Guidelines:** mapped to G9 (efficient correction) and G8 (easy to dismiss or ignore). The kit README used to list G17; G17 ("Provide global controls") is about settings for the whole system, so it is left out here.
 - **Arabic wording:** «تراجع» as in the receipt. Marked for review.
 
+## AssumptionNote
+
+- **Assumptions are shown, not asked up front.** Stopping for every small doubt makes an agent tiring; guessing silently makes it untrustworthy. The agent goes ahead with a visible guess the person can correct. A doubt that should stop the work belongs in `ConfirmAction` or the planned `HandoffPrompt`.
+- **Each assumption can say why** ("Your last three bills were for this office"). The reason lets people judge the guess instead of only accepting or rejecting it.
+- **No confidence score.** A percentage looks precise, but the component can't know whether it is calibrated. "Not confirmed yet" says plainly that this is a guess.
+- **Correct in place.** The form opens under the assumption, with likely alternatives first and always "Something else": the agent's list can be as wrong as its guess.
+- **Nothing is preselected,** so saving without choosing shows an error instead of recording an answer the person did not give.
+- **Confirming is optional.** An assumption left alone stays "Not confirmed yet"; the component never treats silence as consent.
+- **The original stays visible, struck through, next to the correction,** and Change stays available. The parent decides what the agent redoes.
+- **Validation messages come from the catalog,** not the browser, whose messages follow the browser language rather than the app's.
+- **Focus:** opening the form moves focus to its first field; saving, cancelling and confirming move it to Change, the control that remains.
+- **Announce changes only:** new assumptions, confirmations and corrections, through one always-mounted `role="status"` region.
+- **The question-mark icon flips in RTL,** because Arabic writes it mirrored (؟).
+- **Guidelines:** mapped to G9 (efficient correction), G10 (disambiguate when in doubt) and G11 (why). The kit README used to list G2; G2 is about how well the system performs overall, so it is left out here.
+- **Arabic wording:** «افتراض» for assumption. Marked for review.
+
 ## Limitations and next steps
 
 - **Not yet evaluated with users.** These are design hypotheses, informed by published guidelines, not findings.

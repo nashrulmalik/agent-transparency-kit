@@ -89,5 +89,29 @@
     "undone": "تم التراجع عن هذا الإجراء.",
     "dismiss": "إغلاق",
     "_review": "New strings. «تراجع» matches actionReceipt.undo. Written by Claude (not a native speaker); needs a native Arabic check."
+  },
+  "assumptionNote": {
+    "heading": "ما افترضه الوكيل",
+    "intro": "إذا كان أي افتراض غير صحيح، فغيّره وسيعتمد الوكيل إجابتك.",
+    "reason": "السبب:",
+    "instead": "إجابتك:",
+    "status": {
+      "open": "لم يتم تأكيده بعد",
+      "confirmed": "أكّدتَ هذا الافتراض",
+      "corrected": "غيّرتَ هذا الافتراض"
+    },
+    "confirm": "هذا صحيح",
+    "change": "تغيير",
+    "question": "ما الصحيح؟",
+    "other": "شيء آخر",
+    "answer": "إجابتك",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "errorPick": "اختر إجابة أولًا.",
+    "errorText": "اكتب إجابتك أولًا.",
+    "announceNew": "افترض الوكيل: {text}",
+    "announceConfirmed": "تم التأكيد: {text}",
+    "announceCorrected": "تم التغيير إلى: {answer}",
+    "_review": "New strings. status.confirmed and status.corrected address the reader in the masculine singular («أكّدتَ», «غيّرتَ»); check whether a neutral form reads better. Written by Claude (not a native speaker); needs a native Arabic check."
   }
 }

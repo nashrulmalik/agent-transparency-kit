@@ -81,5 +81,28 @@
     "undo": "Batalkan",
     "undone": "Tindakan ini sudah dibatalkan.",
     "dismiss": "Tutup"
+  },
+  "assumptionNote": {
+    "heading": "Yang diasumsikan agen",
+    "intro": "Jika ada yang keliru, ubah saja. Agen akan memakai jawaban Anda.",
+    "reason": "Alasannya:",
+    "instead": "Jawaban Anda:",
+    "status": {
+      "open": "Belum dikonfirmasi",
+      "confirmed": "Sudah Anda konfirmasi",
+      "corrected": "Sudah Anda ubah"
+    },
+    "confirm": "Ya, benar",
+    "change": "Ubah",
+    "question": "Seharusnya apa?",
+    "other": "Yang lain",
+    "answer": "Jawaban Anda",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "errorPick": "Pilih jawaban dulu.",
+    "errorText": "Tulis jawaban Anda dulu.",
+    "announceNew": "Agen berasumsi: {text}",
+    "announceConfirmed": "Dikonfirmasi: {text}",
+    "announceCorrected": "Diubah menjadi: {answer}"
   }
 }

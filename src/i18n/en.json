@@ -81,5 +81,28 @@
     "undo": "Undo",
     "undone": "This was undone.",
     "dismiss": "Dismiss"
+  },
+  "assumptionNote": {
+    "heading": "What the agent assumed",
+    "intro": "If something is wrong, change it and the agent will use your answer.",
+    "reason": "Why:",
+    "instead": "You said:",
+    "status": {
+      "open": "Not confirmed yet",
+      "confirmed": "You confirmed this",
+      "corrected": "You changed this"
+    },
+    "confirm": "That's right",
+    "change": "Change",
+    "question": "What should it be?",
+    "other": "Something else",
+    "answer": "Your answer",
+    "save": "Save",
+    "cancel": "Cancel",
+    "errorPick": "Choose an answer first.",
+    "errorText": "Write your answer first.",
+    "announceNew": "The agent assumed: {text}",
+    "announceConfirmed": "Confirmed: {text}",
+    "announceCorrected": "Changed to: {answer}"
   }
 }

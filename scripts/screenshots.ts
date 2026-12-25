@@ -26,6 +26,7 @@ const components: { name: string; story: string; selector: string }[] = [
   { name: "ActionReceipt", story: "components-actionreceipt--default", selector: "#storybook-root > *" },
   // Only the bar, not the demo button above it.
   { name: "UndoBar", story: "components-undobar--default", selector: "#storybook-root section" },
+  { name: "AssumptionNote", story: "components-assumptionnote--default", selector: "#storybook-root section" },
 ];
 
 const locales = [
